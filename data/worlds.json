@@ -1,0 +1,779 @@
+{
+  "title": "AI & generation",
+  "intro": "How can a world surprise players while obeying its own rules?",
+  "sources": {
+    "astar": {
+      "title": "Introduction to the A* Algorithm",
+      "by": "Amit Patel",
+      "year": "n.d.",
+      "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+      "where": "Movement costs, Heuristic search and A*"
+    },
+    "flow-fields": {
+      "title": "Flow Field Pathfinding for Tower Defense",
+      "by": "Amit Patel",
+      "year": "n.d.",
+      "url": "https://www.redblobgames.com/pathfinding/tower-defense/",
+      "where": "Distance and flow fields"
+    },
+    "hex": {
+      "title": "Hexagonal Grids",
+      "by": "Amit Patel",
+      "year": "n.d.",
+      "url": "https://www.redblobgames.com/grids/hexagons/",
+      "where": "Cube and axial coordinates, Distances"
+    },
+    "terrain": {
+      "title": "Making maps with noise functions",
+      "by": "Amit Patel",
+      "year": "n.d.",
+      "url": "https://www.redblobgames.com/maps/terrain-from-noise/",
+      "where": "Frequency, Octaves and Biomes"
+    },
+    "steering": {
+      "title": "Steering Behaviors for Autonomous Characters",
+      "by": "Craig Reynolds",
+      "year": "1999",
+      "url": "https://www.red3d.com/cwr/steer/gdc99/",
+      "where": "Behavior hierarchy, Seek and flee, Arrival and Flocking"
+    },
+    "behavior-tree": {
+      "title": "The Behavior Tree Starter Kit",
+      "by": "Alex Champandard & Philip Dunstan",
+      "year": "2013",
+      "url": "https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf",
+      "where": "Game AI Pro ch. 6, pp. 74–80 on actions, conditions, sequences and selectors"
+    },
+    "wfc": {
+      "title": "WaveFunctionCollapse",
+      "by": "Maxim Gumin",
+      "year": "n.d.",
+      "url": "https://github.com/mxgmn/WaveFunctionCollapse",
+      "where": "README, C1, weak C2, contradiction and algorithm"
+    },
+    "map-elites": {
+      "title": "Illuminating search spaces by mapping elites",
+      "by": "Jean-Baptiste Mouret & Jeff Clune",
+      "year": "2015",
+      "url": "https://arxiv.org/abs/1504.04909",
+      "where": "Abstract, mapping high-performing solutions along dimensions of interest"
+    },
+    "generative-agents": {
+      "title": "Generative Agents",
+      "by": "Joon Sung Park et al.",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2304.03442",
+      "where": "Abstract, memory, reflection and planning in the simulated town"
+    },
+    "balrog": {
+      "title": "BALROG",
+      "by": "Davide Paglieri et al.",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2411.13543",
+      "where": "ICLR, Abstract, game suite and progress metrics"
+    },
+    "sima": {
+      "title": "SIMA 2",
+      "by": "Google DeepMind",
+      "year": "2025",
+      "url": "https://deepmind.google/blog/sima-2-an-agent-that-plays-reasons-and-learns-with-you-in-virtual-3d-worlds/",
+      "where": "Towards Scalable, Multitask Self-Improvement"
+    },
+    "search": {
+      "title": "PCG in Games · The search-based approach",
+      "by": "Julian Togelius & Noor Shaker",
+      "year": "2016",
+      "url": "https://www.pcgbook.com/chapter02.pdf",
+      "where": "§§2.1–2.4, representation, search and evaluation"
+    },
+    "partition": {
+      "title": "PCG in Games · Constructive generation methods for dungeons and levels",
+      "by": "Noor Shaker et al.",
+      "year": "2016",
+      "url": "https://www.pcgbook.com/chapter03.pdf",
+      "where": "§3.2, hierarchical space partitioning"
+    },
+    "grammar": {
+      "title": "PCG in Games · Grammars and L-systems",
+      "by": "Julian Togelius, Noor Shaker & Joris Dormans",
+      "year": "2016",
+      "url": "https://www.pcgbook.com/chapter05.pdf",
+      "where": "§5.2, production rules"
+    },
+    "planning": {
+      "title": "PCG in Games · Planning with applications to quests and story",
+      "by": "Yun-Gyung Cheong et al.",
+      "year": "2016",
+      "url": "https://www.pcgbook.com/chapter07.pdf",
+      "where": "§7.3, operators, preconditions and effects"
+    },
+    "constraints": {
+      "title": "PCG in Games · ASP with applications to mazes and levels",
+      "by": "Mark J. Nelson & Adam M. Smith",
+      "year": "2016",
+      "url": "https://www.pcgbook.com/chapter08.pdf",
+      "where": "§§8.1–8.3, constraints and answer set programming"
+    },
+    "mixed-initiative": {
+      "title": "PCG in Games · Mixed-initiative content creation",
+      "by": "Antonios Liapis, Gillian Smith & Noor Shaker",
+      "year": "2016",
+      "url": "https://www.pcgbook.com/chapter11.pdf",
+      "where": "§§11.1 and 11.3, initiative and interactive evolution"
+    },
+    "evaluation": {
+      "title": "PCG in Games · Evaluating content generators",
+      "by": "Noor Shaker, Gillian Smith & Georgios N. Yannakakis",
+      "year": "2016",
+      "url": "https://www.pcgbook.com/chapter12.pdf",
+      "where": "§§12.3–12.4, expressive range and evaluation with players"
+    },
+    "weighted": {
+      "title": "Implementation of A*",
+      "by": "Amit Patel",
+      "year": "n.d.",
+      "where": "Grid neighbors and §1.3.1, graph with weights",
+      "url": "https://www.redblobgames.com/pathfinding/a-star/implementation.html"
+    }
+  },
+  "cards": [
+    {
+      "id": "path-cost",
+      "group": "Navigation",
+      "title": "Shortest versus cheapest",
+      "question": "Why do units walk straight into dangerous terrain?",
+      "claim": "Patel shows how breadth-first expansion counts steps while Dijkstra orders the frontier by accumulated movement cost.",
+      "move": "Decide what a unit is minimizing. Use uniform steps for equal costs or a priority queue for nonnegative weighted moves. Revisit a node on cost improvement.",
+      "example": "Two steps across bog cost 4 each. Four steps on road cost 1 each. Minimizing moves costs 8 while minimizing time costs 4.",
+      "check": "Compare against exhaustive simple paths on a small map with a cheap detour and an unreachable target.",
+      "judge": "Should this unit know about a danger the player cannot see yet?",
+      "limit": "Risk, speed and concealment may trade off. One scalar cost assumes a particular preference.",
+      "kind": "theory",
+      "refs": [
+        "astar"
+      ],
+      "tags": [
+        "pathfinding",
+        "bfs",
+        "dijkstra",
+        "shortest path",
+        "weighted terrain",
+        "movement cost"
+      ],
+      "see": [
+        "heuristic",
+        "shared-routes",
+        "hazard"
+      ]
+    },
+    {
+      "id": "heuristic",
+      "group": "Navigation",
+      "title": "Safe shortcuts in A*",
+      "question": "Why does a faster search sometimes return a worse path?",
+      "claim": "Patel explains A* priority as cost so far plus an estimate of cost remaining and the importance of avoiding overestimates.",
+      "move": "Use a proven lower bound in the same units as edge cost. Reopen improved nodes if the estimate can be inconsistent. Stop on settling the goal.",
+      "example": "On a four-way unit grid Manhattan distance is safe. A portal crossing ten tiles for one point breaks the bound. Try zero as a baseline.",
+      "check": "Compare path cost and expanded nodes against Dijkstra on reachable pairs with and without portals.",
+      "judge": "Does equal-cost tie breaking make routes seem deliberate or erratic?",
+      "limit": "Optimality here assumes nonnegative costs and correct frontier handling. Budgeted searches may knowingly accept suboptimal routes.",
+      "kind": "theory",
+      "refs": [
+        "astar"
+      ],
+      "tags": [
+        "a star",
+        "a*",
+        "heuristic",
+        "teleport",
+        "optimality",
+        "pathfinding"
+      ],
+      "see": [
+        "path-cost",
+        "hex-grid"
+      ]
+    },
+    {
+      "id": "shared-routes",
+      "group": "Navigation",
+      "title": "One destination, many units",
+      "question": "Can a swarm share navigation work?",
+      "claim": "Patel builds a field of distances and directions from a common destination for many enemies.",
+      "move": "Search backward once per goal and movement profile. At each tile minimize edge cost plus the successor’s stored distance. Reverse directed edges for the search.",
+      "example": "Fifty carts head for one depot. Rebuild the field once when the bridge closes. A boat uses a separate field.",
+      "check": "For every reachable non-goal tile check a cost-consistent successor. Follow pointers to detect cycles, including ties on free edges.",
+      "judge": "Does the crowd read as coordinated, or as a single ribbon of identical units?",
+      "limit": "A static field does not manage queues, collisions or moving goals.",
+      "kind": "implementation",
+      "refs": [
+        "flow-fields"
+      ],
+      "tags": [
+        "many agents",
+        "flow field",
+        "tower defense",
+        "swarm",
+        "dijkstra map"
+      ],
+      "see": [
+        "path-cost",
+        "flock"
+      ]
+    },
+    {
+      "id": "hex-grid",
+      "group": "Navigation",
+      "title": "Hexagonal movement",
+      "question": "Why is range wrong on alternating rows?",
+      "claim": "Patel describes axial storage and a cube coordinate with q + r + s = 0 for symmetric hex arithmetic.",
+      "move": "Use axial coordinates for logic. Reconstruct the third axis for range and convert to screen coordinates only at the boundary.",
+      "example": "From (0,0) to (2,−1) the cube delta is (2,−1,−1). Half the absolute sum gives distance 2.",
+      "check": "Rotate the six neighbor deltas and verify each is one step. Compare unobstructed range with a flood fill.",
+      "judge": "Do targeting overlays make equal-distance choices look equivalent?",
+      "limit": "The grid distance ignores detours, wrapping, portals and variable costs.",
+      "kind": "theory",
+      "refs": [
+        "hex"
+      ],
+      "tags": [
+        "hex grid",
+        "axial",
+        "range",
+        "tiles",
+        "board",
+        "tactics"
+      ],
+      "see": [
+        "heuristic",
+        "path-cost"
+      ]
+    },
+    {
+      "id": "steer",
+      "group": "Character behavior",
+      "title": "Goals, steering and locomotion",
+      "question": "Why does a character choose the right destination and still miss it?",
+      "claim": "Reynolds separates selecting an action, steering toward it and realizing motion. Continuous seek can overshoot where arrival slows down.",
+      "move": "Record goal, desired velocity and actual velocity independently. Reduce target speed near the stopping point within acceleration limits.",
+      "example": "A courier at 6 m/s braking at 3 m/s² needs at least 6 m to stop on level ground. A 2 m arrival zone begins too late.",
+      "check": "Vary approach speed and frame time. Check overshoot and repeated velocity reversals.",
+      "judge": "Does the stop convey weight without making the courier seem indecisive?",
+      "limit": "Braking distance assumes constant deceleration. Slopes and animation constraints change it.",
+      "kind": "theory",
+      "refs": [
+        "steering"
+      ],
+      "tags": [
+        "npc",
+        "movement",
+        "arrival",
+        "steering",
+        "overshoot",
+        "jitter",
+        "walks past target",
+        "walk past",
+        "npc keeps walking",
+        "overshoots goal"
+      ],
+      "see": [
+        "flock",
+        "behavior-tree"
+      ]
+    },
+    {
+      "id": "flock",
+      "group": "Character behavior",
+      "title": "Crowd motion",
+      "question": "Why do groups clump or spread into chaos?",
+      "claim": "Reynolds combines separation, alignment and cohesion for flocking behavior.",
+      "move": "Display each local steering contribution. Give immediate collision avoidance priority before blending weaker social tendencies.",
+      "example": "At a doorway, cohesion pulls toward the group across the wall. Filter neighbors by local reachability and compare with the original.",
+      "check": "Record minimum spacing, doorway throughput and agents that never reach the exit.",
+      "judge": "Do individuals still look purposeful while staying together?",
+      "limit": "Local steering alone may deadlock at a bottleneck. A queue or reservations can be necessary.",
+      "kind": "theory",
+      "refs": [
+        "steering"
+      ],
+      "tags": [
+        "boids",
+        "crowd",
+        "swarm",
+        "separation",
+        "obstacle avoidance"
+      ],
+      "see": [
+        "steer",
+        "shared-routes"
+      ]
+    },
+    {
+      "id": "behavior-tree",
+      "group": "Character behavior",
+      "title": "Interruptible decisions",
+      "question": "Why does a guard finish an obsolete action before responding?",
+      "claim": "The Game AI Pro chapter uses running, success and failure states, sequence and selector control flow, and monitoring conditions.",
+      "move": "Decide which facts must remain true throughout an action. Recheck them while running and release owned resources on interruption.",
+      "example": "A guard reserves a stool to rest. When an alarm interrupts the walk, free the stool before starting pursuit.",
+      "check": "Raise the alarm at every step. Verify the reservation has exactly one owner or is free and the rest action stops.",
+      "judge": "Does the interruption feel alert or impossibly fast?",
+      "limit": "Some actions should commit once started. Constant reconsideration can cause thrashing.",
+      "kind": "implementation",
+      "refs": [
+        "behavior-tree"
+      ],
+      "tags": [
+        "behavior tree",
+        "behaviour tree",
+        "npc",
+        "selector",
+        "sequence",
+        "interrupt",
+        "ai"
+      ],
+      "see": [
+        "belief",
+        "steer"
+      ]
+    },
+    {
+      "id": "belief",
+      "group": "Character behavior",
+      "title": "What a guard could know",
+      "question": "How did the sentry find me through a wall?",
+      "claim": "The behavior tree example distinguishes attacking a seen player, investigating a last known position and searching nearby.",
+      "move": "Separate true world state from an actor’s observations. Record source, location and age for every update used in pursuit.",
+      "example": "A scout sees a thief at the well. Behind a wall the thief turns left. The scout should still approach the well until new evidence arrives.",
+      "check": "Replay two hidden routes with identical observations and random seeds. Compare the scout’s chosen destinations until a cue differs.",
+      "judge": "Can a hiding player infer what gave them away?",
+      "limit": "Shared radio calls, scent and deliberate omniscience are legitimate when the world establishes them.",
+      "kind": "practice",
+      "refs": [
+        "behavior-tree"
+      ],
+      "tags": [
+        "stealth",
+        "cheating",
+        "omniscient",
+        "perception",
+        "enemy vision",
+        "last known position",
+        "npc"
+      ],
+      "see": [
+        "behavior-tree",
+        "memory",
+        "information-sets"
+      ]
+    },
+    {
+      "id": "memory",
+      "group": "Character behavior",
+      "title": "Memories versus inferences",
+      "question": "Why is a character certain about something it never witnessed?",
+      "claim": "Park and colleagues combined recorded experiences, reflections and planning in a simulated community of language-model agents.",
+      "move": "Represent observation, report and inference separately. Keep references back to the events a conclusion used and allow correction.",
+      "example": "A baker hears that the pier closed. A traveler later crosses it. The baker should update only after hearing or observing that crossing.",
+      "check": "Remove the original report. Inspect whether any plan still depends on it without independent support.",
+      "judge": "Does an uncertain or mistaken character remain believable and understandable?",
+      "limit": "A convincing small simulation does not establish reliable factual recall or human equivalence.",
+      "kind": "study",
+      "refs": [
+        "generative-agents"
+      ],
+      "tags": [
+        "npc",
+        "language model",
+        "llm",
+        "rumor",
+        "memory",
+        "social simulation",
+        "belief"
+      ],
+      "see": [
+        "belief",
+        "agent-test"
+      ]
+    },
+    {
+      "id": "agent-test",
+      "group": "Character behavior",
+      "title": "Progress before victory",
+      "question": "Where does an autonomous player actually get stuck?",
+      "claim": "BALROG uses multiple games and fine-grained progress measures and reports large difficulties on harder tasks for the evaluated agents.",
+      "move": "Instrument the first unmet prerequisite and preserve observations and executed inputs. Compare policies on unseen seeds under equal budgets.",
+      "example": "Two bots never escape. One fails to pick up a key. The other carries it to the wrong door. Their next experiments differ.",
+      "check": "Report attempts, milestone counts and full success separately. Replay a failure from the agent’s actual observation stream.",
+      "judge": "Did the agent understand the obstacle or stumble through a familiar layout?",
+      "limit": "Milestones can penalize an unexpected valid solution. Always keep the terminal objective independent.",
+      "kind": "study",
+      "refs": [
+        "balrog"
+      ],
+      "tags": [
+        "llm",
+        "evaluation",
+        "benchmark",
+        "agent",
+        "bot",
+        "autoplay",
+        "playtesting"
+      ],
+      "see": [
+        "self-training",
+        "belief",
+        "playtest-evidence"
+      ]
+    },
+    {
+      "id": "self-training",
+      "group": "Character behavior",
+      "title": "Learning from self-play traces",
+      "question": "Is the agent improving or getting better at satisfying its own grader?",
+      "claim": "DeepMind describes SIMA 2 generating tasks and estimated rewards with Gemini, then reusing experience to train later generations.",
+      "move": "Separate task proposal from acceptance. Hold out worlds and keep an independent outcome signal for review of disagreements.",
+      "example": "An agent learns to stand near a lit stove to satisfy a cooking judge. Count edible dishes delivered and inspect novel valid recipes.",
+      "check": "Compare old and new policies on hidden layouts with equal action budgets. Preserve cases where the judge and game outcome disagree.",
+      "judge": "Would an independent observer credit the solution, including an unanticipated one?",
+      "limit": "A vendor demonstration in particular environments is not a guarantee of transfer to a new game.",
+      "kind": "practice",
+      "refs": [
+        "sima"
+      ],
+      "tags": [
+        "generative agent",
+        "self improvement",
+        "reward hacking",
+        "training",
+        "evaluation"
+      ],
+      "see": [
+        "agent-test",
+        "memory"
+      ]
+    },
+    {
+      "id": "noise",
+      "group": "Procedural construction",
+      "title": "Terrain at multiple scales",
+      "question": "Why do the hills look noisy without forming regions?",
+      "claim": "Patel combines noise at different frequencies and amplitudes and shows a biome lookup using both elevation and moisture.",
+      "move": "Choose scale from the traversal time of a region. Add smaller features separately. Use another field to vary conditions at the same height.",
+      "example": "Sample a broad height field plus a quarter-strength field at four times the frequency. Use moisture to split equal-height grass and scrub.",
+      "check": "Compare region sizes and connected travel routes before and after adding detail at a fixed seed.",
+      "judge": "Can players infer what they might find across the ridge?",
+      "limit": "Visual terrain variation does not ensure playable routes or plausible drainage.",
+      "kind": "implementation",
+      "refs": [
+        "terrain"
+      ],
+      "tags": [
+        "procedural generation",
+        "noise",
+        "terrain",
+        "biome",
+        "octave",
+        "world generation"
+      ],
+      "see": [
+        "partition",
+        "expressive-range"
+      ]
+    },
+    {
+      "id": "partition",
+      "group": "Procedural construction",
+      "title": "Rooms before corridors",
+      "question": "How can generated dungeons avoid overlapping rooms?",
+      "claim": "The PCG textbook shows how recursively partitioning space establishes nested regions for rooms and connections.",
+      "move": "Split only when each child can fit a room and margin. Connect one reachable cell in each sibling subtree before returning to its parent.",
+      "example": "Split a 24×12 rectangle into two 12×12 halves. Divide each half once. Four rooms need three connecting corridors to form a tree.",
+      "check": "Flood from the entrance after carving. Test narrow leaves and collision clearance for the actual avatar.",
+      "judge": "Does each district have a recognizable character or just a repeated rectangle?",
+      "limit": "A tree has no alternate routes. Extra loops may undermine locks placed earlier.",
+      "kind": "theory",
+      "refs": [
+        "partition"
+      ],
+      "tags": [
+        "dungeon",
+        "bsp",
+        "procedural generation",
+        "rooms",
+        "level generator"
+      ],
+      "see": [
+        "quest-plan",
+        "tiles"
+      ]
+    },
+    {
+      "id": "grammar",
+      "group": "Procedural construction",
+      "title": "Generate structure before detail",
+      "question": "How do we vary a mission without losing its rhythm?",
+      "claim": "A formal grammar expands symbols through production rules. The PCG text demonstrates repeated rewriting.",
+      "move": "Use symbols for meaningful beats. Keep a terminating expansion for each recursive rule and budget the number of expansions.",
+      "example": "A crossing expands to scout then traverse, or scout then bargain then traverse. The location can change without altering that order.",
+      "check": "Check minimum and maximum length, termination and unreachable productions. Simulate required resources separately.",
+      "judge": "Can players sense a pattern they can learn without predicting every beat?",
+      "limit": "A grammatical sequence can still demand an impossible action.",
+      "kind": "theory",
+      "refs": [
+        "grammar"
+      ],
+      "tags": [
+        "grammar",
+        "l-system",
+        "procedural narrative",
+        "mission",
+        "structure"
+      ],
+      "see": [
+        "quest-plan",
+        "expressive-range"
+      ]
+    },
+    {
+      "id": "quest-plan",
+      "group": "Procedural construction",
+      "title": "Keys behind their own locks",
+      "question": "How can a quest pass map validation but be impossible to finish?",
+      "claim": "Planning represents actions by preconditions and effects. A plan must make each action applicable along the way.",
+      "move": "Search states containing location, remaining resources and irreversible flags. Treat a consumed key as removed rather than permanently available.",
+      "example": "One brass key opens either of two doors. Both are required and lock permanently behind the player. Room reachability alone misses the missing second key.",
+      "check": "Replay a witness plan through the real rules. Also search for reachable nonterminal states from which no solution remains.",
+      "judge": "Does learning the cost of a choice happen early enough for a deliberate risk?",
+      "limit": "A recoverable dead end and an intended tragic ending need different definitions of failure.",
+      "kind": "theory",
+      "refs": [
+        "planning"
+      ],
+      "tags": [
+        "softlock",
+        "lock and key",
+        "solvability",
+        "quest",
+        "planning",
+        "inventory",
+        "dead end"
+      ],
+      "see": [
+        "grammar",
+        "constraints",
+        "push-deadlock"
+      ]
+    },
+    {
+      "id": "tiles",
+      "group": "Procedural construction",
+      "title": "Local patterns, global failures",
+      "question": "Why do valid-looking generated tiles form disconnected islands?",
+      "claim": "WaveFunctionCollapse seeks local pattern agreement and approximate pattern frequencies. Propagation can eliminate every possibility at a location.",
+      "move": "Separate local adjacency from global route requirements. Check the traversable graph and preserve the first contradiction when a seed fails.",
+      "example": "A pipe loop and a second isolated loop obey every neighbor rule. Require a path from the pump to each outlet before accepting the grid.",
+      "check": "Test local patterns, empty domains and global connectivity independently. Bound retries and keep a known valid fallback.",
+      "judge": "Does repairing the route destroy the style that made the example attractive?",
+      "limit": "A completed local assignment alone provides no reachability guarantee.",
+      "kind": "implementation",
+      "refs": [
+        "wfc"
+      ],
+      "tags": [
+        "wave function collapse",
+        "wfc",
+        "tiles",
+        "contradiction",
+        "procedural map",
+        "connectivity"
+      ],
+      "see": [
+        "constraints",
+        "partition"
+      ]
+    },
+    {
+      "id": "constraints",
+      "group": "Procedural construction",
+      "title": "Generate under constraints",
+      "question": "Why are almost all random layouts rejected?",
+      "claim": "Nelson and Smith use answer set programming to describe relations and constraints that a generated maze or level must satisfy.",
+      "move": "Express nonnegotiable invariants as hard constraints. Keep preferences as separate rankings among valid layouts.",
+      "example": "Three rooms need one entrance, one exit and a distinct shrine. A fourth distinct landmark makes the three-room request infeasible.",
+      "check": "Compare the generator with exhaustive enumeration on a tiny instance. Distinguish a proved contradiction from a timeout.",
+      "judge": "Are two valid assignments meaningfully different to someone walking the level?",
+      "limit": "A solver checks only the encoded model. Uniform sampling over valid layouts does not follow.",
+      "kind": "theory",
+      "refs": [
+        "constraints"
+      ],
+      "tags": [
+        "asp",
+        "answer set programming",
+        "solver",
+        "level generation",
+        "procedural constraints"
+      ],
+      "see": [
+        "quest-plan",
+        "search-content"
+      ]
+    },
+    {
+      "id": "search-content",
+      "group": "Generator evaluation",
+      "title": "Searchable representations",
+      "question": "Why does a tiny mutation destroy an entire good level?",
+      "claim": "Search-based generation requires a representation, a search process and evaluation of candidate content.",
+      "move": "Change the unit of mutation to match the design decision. Measure how often a small edit preserves a feasible candidate.",
+      "example": "Instead of flipping random wall cells, slide one doorway along the common wall of two rooms. Preserve connectivity by construction where possible.",
+      "check": "Compare valid offspring per evaluation and diversity of reachable routes under equal compute budgets.",
+      "judge": "Which surprising structures disappeared when the representation became stricter?",
+      "limit": "A high validity rate may just mean the search cannot reach interesting exceptions.",
+      "kind": "theory",
+      "refs": [
+        "search"
+      ],
+      "tags": [
+        "evolution",
+        "mutation",
+        "fitness function",
+        "pcg",
+        "search based"
+      ],
+      "see": [
+        "elites",
+        "constraints"
+      ]
+    },
+    {
+      "id": "expressive-range",
+      "group": "Generator evaluation",
+      "title": "A thousand seeds, one decision",
+      "question": "Why do procedural levels all feel the same?",
+      "claim": "Shaker, Smith and Yannakakis describe evaluating a generator by the distribution of outputs over chosen expressive dimensions.",
+      "move": "Describe the choices a run requires. Plot that distribution across seeds. Try a short rotation contrasting distinct plans before spending effort on a new generator.",
+      "example": "A hundred visually different mazes all offer a single mandatory route. Record meaningful forks and the cost of backtracking instead of tile hashes.",
+      "check": "Compare the variety of routes produced with the routes actually played. Include rejected seeds. If no alternative exists, change one fork or reward and retest.",
+      "judge": "Can players describe two maps that demand different plans without mentioning their art?",
+      "limit": "A descriptor blind to a meaningful distinction can make variety disappear in analysis.",
+      "kind": "theory",
+      "refs": [
+        "evaluation"
+      ],
+      "tags": [
+        "repetitive",
+        "procedural generation",
+        "variety",
+        "samey",
+        "replayability",
+        "diversity",
+        "maps",
+        "same level",
+        "repetitive maps"
+      ],
+      "see": [
+        "elites",
+        "search-content",
+        "noise"
+      ]
+    },
+    {
+      "id": "elites",
+      "group": "Generator evaluation",
+      "title": "Keep alternatives alive",
+      "question": "Why does optimization converge on only one kind of good level?",
+      "claim": "MAP-Elites archives high-performing candidates in regions defined by selected characteristics.",
+      "move": "Choose dimensions along which the designer wants alternatives. Compare quality within each cell after testing feasibility.",
+      "example": "Bin arenas by flank count and cover density. Keep the best valid arena per occupied bin. An exposed duel can coexist with a crowded ambush.",
+      "check": "Track coverage, replacements and empty cells at equal evaluation budgets. Inspect examples across neighboring cells.",
+      "judge": "Do nearby cells really feel similar and distant cells call for different tactics?",
+      "limit": "Changing bins changes what survives. Empty cells need not be impossible.",
+      "kind": "theory",
+      "refs": [
+        "map-elites"
+      ],
+      "tags": [
+        "map elites",
+        "quality diversity",
+        "archive",
+        "optimization",
+        "fitness"
+      ],
+      "see": [
+        "expressive-range",
+        "co-create"
+      ]
+    },
+    {
+      "id": "co-create",
+      "group": "Generator evaluation",
+      "title": "Keep the designer in control",
+      "question": "Why does rerolling erase the only part worth keeping?",
+      "claim": "Liapis, Smith and Shaker examine how people and generators share initiative, including interactive selection.",
+      "move": "Let the author freeze a chosen feature and request variants of its context. Explain conflicts instead of silently undoing the choice.",
+      "example": "Lock the sightline between two towers. Regenerate approach roads. Report an impossible minimum road width without moving either tower.",
+      "check": "Compare locked cells and visibility before and after regeneration. Verify undo restores the original seed and edits.",
+      "judge": "Did a suggestion reveal a useful possibility the author had not imagined?",
+      "limit": "Too many frozen details can eliminate all alternatives. Let the author choose what to relax.",
+      "kind": "practice",
+      "refs": [
+        "mixed-initiative"
+      ],
+      "tags": [
+        "mixed initiative",
+        "editor",
+        "creator",
+        "procedural tool",
+        "reroll",
+        "co creation"
+      ],
+      "see": [
+        "elites",
+        "search-content"
+      ]
+    },
+    {
+      "id": "hazard",
+      "group": "Navigation",
+      "title": "Dangerous ground or forbidden ground",
+      "question": "Why do NPCs walk through hazards instead of taking a safe detour?",
+      "claim": "Patel’s grid implementation removes blocked cells from the neighbor list and separately assigns costs to traversable edges.",
+      "move": "Model an impassable tile by removing the edge. For survivable dangers, charge exposure per step or include remaining health in the state if survival is a constraint.",
+      "example": "A courier crosses two lava tiles to avoid six ordinary steps. At one second plus three seconds of damage cost per hot tile, the detour costs six instead of eight. A fireproof courier can cross directly.",
+      "check": "Compare the safe route, a mandatory crossing and a lethal choke. Test both immune and vulnerable actors and check the chosen route against damage actually applied.",
+      "judge": "Does the creature appear cautious, reckless or unaware of a threat players can see?",
+      "limit": "A fixed cost cannot represent a damage budget across the entire route. Several individually safe crossings may be fatal together.",
+      "kind": "implementation",
+      "refs": [
+        "weighted"
+      ],
+      "tags": [
+        "lava",
+        "dangerous terrain",
+        "npc ai",
+        "avoid hazards",
+        "go around",
+        "walk through fire",
+        "detour",
+        "poison",
+        "cost map"
+      ],
+      "see": [
+        "path-cost",
+        "heuristic"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "url": "https://arxiv.org/abs/2504.12703",
+      "reason": "Unrelated filtering paper."
+    },
+    {
+      "url": "https://gameprogrammingpatterns.com/state.html",
+      "reason": "No verifiable text returned for this review."
+    }
+  ]
+}

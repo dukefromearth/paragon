@@ -1,0 +1,1116 @@
+{
+  "title": "Player experience",
+  "intro": "What did the player try, what did they feel, and how could you tell?",
+  "sources": {
+    "ryan": {
+      "title": "The Motivational Pull of Video Games: A Self-Determination Theory Approach",
+      "by": "Richard M. Ryan, C. Scott Rigby and Andrew Przybylski",
+      "year": "2006",
+      "url": "https://selfdeterminationtheory.org/wp-content/uploads/2020/10/2006_RyanRigbyPrzybylski_MandE.pdf",
+      "where": "Autonomy and competence, Intuitive controls, Study 4 (Table 9) and General discussion"
+    },
+    "deci": {
+      "title": "A Meta-Analytic Review of Experiments Examining the Effects of Extrinsic Rewards on Intrinsic Motivation",
+      "by": "Edward L. Deci, Richard Koestner and Richard M. Ryan",
+      "year": "1999",
+      "url": "https://selfdeterminationtheory.org/wp-content/uploads/2014/04/1999_DeciKoestnerRyan_Meta.pdf",
+      "where": "Abstract, p. 627, and discussion of free-choice persistence as a measure of intrinsic motivation"
+    },
+    "bopp": {
+      "title": "Negative Emotion, Positive Experience? Emotionally Moving Moments in Digital Games",
+      "by": "Julia Ayumi Bopp",
+      "year": "2015",
+      "url": "https://www.mmi-basel.ch/MA/2015_Bopp.pdf",
+      "where": "University of Basel master’s thesis, abstract p. 2 and Method pp. 12–13"
+    },
+    "chen": {
+      "title": "Design Flow in Games",
+      "by": "Jenova Chen",
+      "year": "2006",
+      "url": "https://jenovachen.info/design-flow",
+      "where": "Flow in Games thesis, Passive Flow Adjustment through Embed Choices into Gameplay"
+    },
+    "flow": {
+      "title": "Student Games",
+      "by": "Jenova Chen",
+      "year": "n.d.",
+      "url": "https://jenovachen.info/studentgames",
+      "where": "flOw, 2006 Web Browser, thesis project description"
+    },
+    "booth": {
+      "title": "The AI Systems of Left 4 Dead",
+      "by": "Michael Booth, Valve",
+      "year": "2009",
+      "url": "https://cdn.cloudflare.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf",
+      "where": "Adaptive Dramatic Pacing, PDF pp. 78–82 and 92"
+    },
+    "short": {
+      "title": "Types of Action and Types of Agency",
+      "by": "Emily Short",
+      "year": "2009",
+      "url": "https://emshort.blog/2009/03/03/types-of-action-and-types-of-agency/",
+      "where": "Opening definition, Physical Actions and Undirected Exploration"
+    },
+    "ink": {
+      "title": "Writing with ink",
+      "by": "inkle",
+      "year": "n.d.",
+      "url": "https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md",
+      "where": "Part 2, Weave, sections 1 and 3, especially Gathers and options can be labelled"
+    },
+    "jenkins": {
+      "title": "Game Design as Narrative Architecture",
+      "by": "Henry Jenkins",
+      "year": "2004",
+      "url": "https://mycours.es/zip/Game%20Design%20as%20Narrative%20Architecture%20-%20Henry%20Jenkins.pdf",
+      "where": "Embedded Narratives and Emergent Narratives, PDF pp. 9–12"
+    },
+    "maddy": {
+      "title": "Celeste & Forgiveness",
+      "by": "Maddy Thorson",
+      "year": "n.d.",
+      "url": "https://www.maddymakesgames.com/articles/celeste_and_forgiveness/index.html",
+      "where": "Sections 1–2 on jump timing and 10 on stamina refunds"
+    },
+    "impact": {
+      "title": "Game developers explain what makes God of War (2018)’s combat tick",
+      "by": "Tim Turi, PlayStation Blog",
+      "year": "2022",
+      "url": "https://blog.playstation.com/2022/10/04/game-developers-explain-what-makes-god-of-war-2018s-combat-tick/",
+      "where": "Christian Wohlwend on camera movement, sound, animation and hit stop"
+    },
+    "clarity": {
+      "title": "Clarity in League",
+      "by": "bananaband1t, Riot Games",
+      "year": "2021",
+      "url": "https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/",
+      "where": "The Unbreakable Vows, Silhouettes, Abilities and the discussion of cosmetic changes"
+    },
+    "sound": {
+      "title": "Ask VALORANT #6",
+      "by": "Peter Zinda, Riot Games",
+      "year": "2020",
+      "url": "https://playvalorant.com/en-us/news/game-updates/ask-valorant-6/",
+      "where": "Audio director’s response to the question about footstep distance and direction"
+    },
+    "audio": {
+      "title": "Sound Design",
+      "by": "Riot Games",
+      "year": "n.d.",
+      "url": "https://www.riotgames.com/en/artedu/sound-design",
+      "where": "Episode 8, introduction on feedback and communication"
+    },
+    "season": {
+      "title": "Introducing Season, a game about capturing that fleeting moment",
+      "by": "Kevin Sullivan, Scavengers Studio",
+      "year": "2020",
+      "url": "https://blog.playstation.com/2020/12/10/introducing-season-a-game-about-capturing-that-fleeting-moment/",
+      "where": "Closing discussion of the recording activities, art direction and mood"
+    },
+    "xag103": {
+      "title": "Xbox Accessibility Guideline 103: Additional channels for visual and audio cues",
+      "by": "Microsoft",
+      "year": "2026",
+      "url": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103",
+      "where": "Implementation guidelines on color and additional nonvisual cues"
+    },
+    "xag104": {
+      "title": "Xbox Accessibility Guideline 104: Subtitles and captions",
+      "by": "Microsoft",
+      "year": "2026",
+      "url": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/104",
+      "where": "Implementation guidelines on speaker identification, non-speech sounds and direction"
+    },
+    "xag107": {
+      "title": "Xbox Accessibility Guideline 107: Input",
+      "by": "Microsoft",
+      "year": "2026",
+      "url": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/107",
+      "where": "Background and foundational information, Implementation guidelines on repetitive and simultaneous controls"
+    },
+    "xag108": {
+      "title": "Xbox Accessibility Guideline 108: Game difficulty options",
+      "by": "Microsoft",
+      "year": "2026",
+      "url": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/108",
+      "where": "Overview and Implementation guidelines on individual core mechanics"
+    },
+    "xag117": {
+      "title": "Xbox Accessibility Guideline 117: Visual distractions and motion settings",
+      "by": "Microsoft",
+      "year": "2026",
+      "url": "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/117",
+      "where": "Implementation guidelines on camera shake, bob and blur"
+    },
+    "inclusive": {
+      "title": "Include some people with impairments amongst play-testing participants",
+      "by": "Game Accessibility Guidelines",
+      "year": "n.d.",
+      "url": "https://gameaccessibilityguidelines.com/include-some-people-with-impairments-amongst-play-testing-participants/",
+      "where": "General, intermediate, discussion of early testing and recruitment"
+    },
+    "pxi": {
+      "title": "Player Experience Inventory: Theoretical model",
+      "by": "PXI Bench",
+      "year": "n.d.",
+      "url": "https://playerexperienceinventory.org/instrument",
+      "where": "Development & validation and Measurement model, especially Challenge and Mastery"
+    },
+    "usability": {
+      "title": "Find usability issues in games with playtests",
+      "by": "Steve Bromley",
+      "year": "2022",
+      "url": "https://gamesuserresearch.com/find-usability-issues-in-games-with-playtests/",
+      "where": "Sections 1–5 on intent, context, observation, questions and severity"
+    },
+    "moderation": {
+      "title": "Expert playtest moderation – ask unbiased questions",
+      "by": "Steve Bromley",
+      "year": "2022",
+      "url": "https://gamesuserresearch.com/expert-playtest-moderation-ask-unbiased-questions/",
+      "where": "Ask questions, but be careful with what you ask and Probe deeper"
+    },
+    "interviews": {
+      "title": "How to run unbiased player interviews",
+      "by": "Steve Bromley",
+      "year": "2023",
+      "url": "https://gamesuserresearch.com/how-to-run-unbiased-player-interviews/",
+      "where": "Preparing for your first interview and Moderating your player interview"
+    },
+    "analysis": {
+      "title": "How to Analyze Playtest Data",
+      "by": "Steve Bromley",
+      "year": "2023",
+      "url": "https://gamesuserresearch.com/how-to-analyze-playtest-data/",
+      "where": "Written introduction to the rating and explanation analysis example"
+    },
+    "story": {
+      "title": "How to playtest your game’s story",
+      "by": "Steve Bromley",
+      "year": "2026",
+      "url": "https://gamesuserresearch.com/how-to-playtest-your-games-story/",
+      "where": "Narrative comprehension tests, Narrative Appeal tests and Traps to watch out for"
+    },
+    "traffic": {
+      "title": "Implement Flow in Games",
+      "by": "Jenova Chen",
+      "year": "2006",
+      "url": "https://jenovachen.info/implement-flow",
+      "where": "Flow in Games thesis, Traffic Light (Test Result) and flOw (Adjust Flow)"
+    }
+  },
+  "cards": [
+    {
+      "id": "felt-autonomy",
+      "group": "Motivation and emotion",
+      "title": "Ownership of a goal",
+      "question": "Would players still choose this route if it paid the same?",
+      "claim": "Ryan and colleagues define autonomy in terms of acting willingly. Their game studies linked reported autonomy to enjoyment. An option count alone tells us little about whether the player felt free to choose.",
+      "kind": "study",
+      "move": "Keep the destination fixed. Offer routes that express different priorities, then remove the payout difference in a test build to see which priority survives.",
+      "example": "A courier can protect a fragile parcel on the canal or save daylight over the ridge. A ridge-only badge may turn that decision into a checklist.",
+      "check": "Complete both routes and compare unlocks, time pressure and failure costs. Check for a mandatory objective hidden on one route.",
+      "judge": "What led you to choose that route?",
+      "limit": "Commitment to a single prescribed role can also be voluntary. A branching map is optional.",
+      "refs": [
+        "ryan"
+      ],
+      "tags": [
+        "motivation",
+        "autonomy",
+        "self determination theory",
+        "agency",
+        "forced choice",
+        "checklist"
+      ],
+      "see": [
+        "reward-withdrawal",
+        "choice-intent",
+        "flow-routes"
+      ]
+    },
+    {
+      "id": "felt-competence",
+      "group": "Motivation and emotion",
+      "title": "Competence and controls",
+      "question": "Is the player learning the skill or fighting the controls?",
+      "claim": "Ryan and colleagues found that players who rated a game’s controls as intuitive also tended to report feeling more competent. The result concerns perceived ability.",
+      "kind": "study",
+      "move": "Hold the task constant and make the input’s effect visible before commitment. Look for a change in the kinds of mistakes players make.",
+      "example": "A novice misjudges a crane swing. Show the current brake setting on the lever, then see whether they start planning around the load’s momentum.",
+      "check": "Replay identical inputs with both displays. Confirm the load follows the same path and record where a novice first changes the brake.",
+      "judge": "What can you now do on purpose that used to happen by chance?",
+      "limit": "When learning to read an unfamiliar machine is the puzzle, exposing its internals can give away the solution.",
+      "refs": [
+        "ryan"
+      ],
+      "tags": [
+        "competence",
+        "mastery",
+        "learning curve",
+        "controls",
+        "frustration",
+        "player motivation"
+      ],
+      "see": [
+        "jump-grace",
+        "challenge-mastery"
+      ]
+    },
+    {
+      "id": "felt-connection",
+      "group": "Motivation and emotion",
+      "title": "Relatedness in co-op",
+      "question": "Can players tell when another person helped them?",
+      "claim": "In Ryan and colleagues’ MMO survey, perceived relatedness contributed independently to reported enjoyment and intended future play. The survey cannot identify which social mechanic produced that feeling.",
+      "kind": "study",
+      "move": "Give aid a visible author, a legible benefit and an optional way to respond. Compare that with anonymous aid of equal strength.",
+      "example": "A teammate shelters seedlings through a frost. The garden log shows who placed the covers, and the gardener can share the first harvest.",
+      "check": "Compare both views of the rescue. Verify the gardener can recognize the helper under the chosen visibility settings and can decline contact.",
+      "judge": "Which interaction, if any, made you want to play with this person again?",
+      "limit": "Public recognition can create unwanted obligations. Respect anonymity preferences and avoid turning gratitude into a debt counter.",
+      "refs": [
+        "ryan"
+      ],
+      "tags": [
+        "relatedness",
+        "social bonds",
+        "multiplayer",
+        "cooperation",
+        "co-op",
+        "loneliness",
+        "belonging",
+        "feeling connected"
+      ],
+      "see": [
+        "felt-autonomy",
+        "playtest-probes",
+        "tension-release"
+      ]
+    },
+    {
+      "id": "reward-withdrawal",
+      "group": "Motivation and emotion",
+      "title": "Interest after a reward ends",
+      "question": "What happens to an activity once the prize disappears?",
+      "claim": "Across 128 experiments, Deci, Koestner and Ryan found that several forms of contingent reward reduced subsequent voluntary engagement on average. Positive feedback increased it. The review covers activities beyond games.",
+      "kind": "study",
+      "move": "Compare an earned prize with informative feedback on the same initially enjoyable task. Then offer a clearly unrewarded choice to repeat it or move on.",
+      "example": "One group earns a token for each kite. Another learns which fold kept it aloft. A third gets neither. Everyone then has access to the same unscored design bench.",
+      "check": "Match practice time and alternative activities. Separate required repetitions, voluntary returns and reported interest, and verify no repeat unlock remains.",
+      "judge": "What, if anything, did you still want to try once the workshop closed?",
+      "limit": "A digital prize can carry information or open new play. A change in returns alone cannot distinguish fatigue, satiation and lost motivation.",
+      "refs": [
+        "deci"
+      ],
+      "tags": [
+        "intrinsic motivation",
+        "extrinsic rewards",
+        "grind",
+        "incentives",
+        "engagement",
+        "retention",
+        "overjustification",
+        "only play for rewards"
+      ],
+      "see": [
+        "felt-autonomy",
+        "playtest-evidence"
+      ]
+    },
+    {
+      "id": "mixed-emotion",
+      "group": "Motivation and emotion",
+      "title": "Sadness and appreciation",
+      "question": "Did the loss feel valuable, frustrating, or both?",
+      "claim": "Bopp analyzed 121 players’ accounts of memorable game experiences. Players often valued sad moments and described attachment, personal memories and reflection. The prompt explicitly asked for a moving experience.",
+      "kind": "study",
+      "move": "Give an ordinary shared ritual time to become familiar. After a loss, let the player decide whether to continue it. Ask about feeling and value separately.",
+      "example": "The ferryman usually leaves a cup for a friend. On the final trip the empty place remains, and the player can still set it.",
+      "check": "Trace each route to the final trip. Flag those that never establish the ritual, then separate these accounts from players who saw it recur.",
+      "judge": "How did the last trip feel? What, if anything, would change if the trip ended at the dock instead?",
+      "limit": "An upsetting scene can also be unwanted or confusing. Allow skipping and never require a participant to disclose personal grief.",
+      "refs": [
+        "bopp"
+      ],
+      "tags": [
+        "emotion",
+        "sadness",
+        "grief",
+        "loss",
+        "attachment",
+        "bittersweet",
+        "meaningful play",
+        "empathy",
+        "cry",
+        "tears"
+      ],
+      "see": [
+        "art-direction",
+        "story-comprehension"
+      ]
+    },
+    {
+      "id": "flow-routes",
+      "group": "Challenge and tension",
+      "title": "Player-selected challenge",
+      "question": "Can a player change the challenge without leaving play?",
+      "claim": "Chen proposes embedding difficulty choices in ordinary actions. He reports that repeated speed prompts disrupted play in his Traffic Light prototype. In the browser version of flOw, choosing what to eat lets players move to harder or easier levels.",
+      "kind": "theory",
+      "move": "Put an easy-to-read commitment point before a harder variant. Let players rejoin the main route after practicing so the choice stays local.",
+      "example": "A skater can trace broad curves on a frozen lake or enter narrow slalom gates. Both paths return to the same fire where the next leg starts.",
+      "check": "Trace a novice route, a difficult route and a mid-course exit. Confirm all reach the same next lesson with the equipment it assumes.",
+      "judge": "How did you decide which part of the lake to skate on next?",
+      "limit": "A hidden route cannot substitute for an accessible difficulty setting. Some players want a stable challenge they can select in advance.",
+      "refs": [
+        "chen",
+        "traffic",
+        "flow"
+      ],
+      "tags": [
+        "flow state",
+        "challenge skill balance",
+        "boredom",
+        "difficulty curve",
+        "optional challenge",
+        "dynamic difficulty adjustment"
+      ],
+      "see": [
+        "difficulty-axes",
+        "flow-inference",
+        "felt-autonomy"
+      ]
+    },
+    {
+      "id": "flow-inference",
+      "group": "Challenge and tension",
+      "title": "Limits of adaptive difficulty",
+      "question": "Could these failures mean the player is experimenting?",
+      "claim": "Chen argues that performance data alone cannot tell whether someone is absorbed in play. A failed objective may have little bearing on the activity the player actually values.",
+      "kind": "theory",
+      "move": "Before changing difficulty automatically, compare different intentions that produce the same signal. Offer reversible help where the signals conflict.",
+      "example": "A pilot crashes repeatedly. One is learning the landing gear, another is attempting a loop under the bridge. Auto-leveling the plane would ruin the second task.",
+      "check": "Feed the same crash sequence to the assist rule for both goals. Verify a decline persists as advertised and the loop remains possible.",
+      "judge": "What were you trying to do on that attempt, and how did the assist affect your plan?",
+      "limit": "An explicit request for stabilization is strong evidence for providing it. Avoid making players fail repeatedly to unlock support.",
+      "refs": [
+        "chen"
+      ],
+      "tags": [
+        "telemetry",
+        "frustration",
+        "difficulty scaling",
+        "rubber banding",
+        "DDA",
+        "adaptive difficulty",
+        "flow",
+        "detect boredom"
+      ],
+      "see": [
+        "flow-routes",
+        "playtest-probes",
+        "tension-release"
+      ]
+    },
+    {
+      "id": "tension-release",
+      "group": "Challenge and tension",
+      "title": "Recovery after a peak",
+      "question": "Does the quiet period start while the fight is still going?",
+      "claim": "Booth’s Left 4 Dead director estimates pressure per survivor, tracks the team maximum and waits for pressure to subside before spending the rest period. The design targets threat frequency separately from strength.",
+      "kind": "implementation",
+      "move": "Separate stopping reinforcements from starting recovery. Log both transitions and keep checking the most exposed teammate while outstanding threats resolve.",
+      "example": "A convoy clears the gate, but a pursuer still pins the rear cart. New patrols stop. The repair opportunity starts once the rear cart escapes.",
+      "check": "Replay a straggler, a clean escape and a stuck pursuer. Compare last active threat, repair access and next wave. Check for an endless wait.",
+      "judge": "Where did your group first feel free to plan again, and what still seemed dangerous?",
+      "limit": "Damage is only a proxy for pressure. A quiet ambush can be more tense than a noisy fight, and a scripted boss may need its own schedule.",
+      "refs": [
+        "booth"
+      ],
+      "tags": [
+        "pacing",
+        "tension",
+        "suspense",
+        "intensity",
+        "relief",
+        "fatigue",
+        "AI director",
+        "endless waves",
+        "combat pacing",
+        "no downtime"
+      ],
+      "see": [
+        "flow-inference",
+        "cue-priority",
+        "felt-connection"
+      ]
+    },
+    {
+      "id": "difficulty-axes",
+      "group": "Challenge and tension",
+      "title": "Independent difficulty settings",
+      "question": "Which demand actually blocks progress?",
+      "claim": "Xbox Accessibility Guideline 108 recommends adjustable components alongside broad difficulty presets because distinct mechanics can impose different challenges.",
+      "kind": "spec",
+      "move": "Name the demand each setting changes. Let players relax time pressure while keeping inference, navigation or resource constraints they enjoy.",
+      "example": "In a signal puzzle, pause the countdown during switch selection while leaving the circuit and limited wire supply unchanged.",
+      "check": "Run the same solution with the timer active and paused. Compare wire use, valid moves, saved settings and the timer state after loading.",
+      "judge": "Which part of solving the circuit did you want to keep working at?",
+      "limit": "Adjustments can interact. A frozen clock also changes resource pressure if batteries drain over time, so explain that coupling.",
+      "refs": [
+        "xag108"
+      ],
+      "tags": [
+        "difficulty settings",
+        "assist mode",
+        "accessibility",
+        "easy mode",
+        "time pressure",
+        "stuck",
+        "challenge"
+      ],
+      "see": [
+        "flow-routes",
+        "input-alternatives",
+        "inclusive-playtest"
+      ]
+    },
+    {
+      "id": "choice-intent",
+      "group": "Story and worldbuilding",
+      "title": "Intent before consequences",
+      "question": "Did the character do what the player meant?",
+      "claim": "Short proposes that agency depends partly on anticipating what an action will do. Exploratory acts can leave the result open because the player may simply be seeking information.",
+      "kind": "theory",
+      "move": "Expose the commitment in the action label while keeping the world’s response uncertain. Give inquiry and accusation different verbs.",
+      "example": "“Ask about the missing cargo” opens a private conversation. “Accuse the captain in court” puts a name on record. Either could reveal a lie.",
+      "check": "Compare each option with its first spoken line, witnesses and lasting state changes. Look for a promise or public disclosure hidden behind a neutral label.",
+      "judge": "Before selecting the line, what did you expect your character to do, and what was still up to the captain?",
+      "limit": "An unreliable protagonist may break the link on purpose. Establish that possibility before making a reversal carry irreversible costs.",
+      "refs": [
+        "short"
+      ],
+      "tags": [
+        "agency",
+        "dialogue choices",
+        "player intention",
+        "surprise",
+        "roleplay",
+        "misleading choice",
+        "interactive fiction",
+        "dialogue options"
+      ],
+      "see": [
+        "branch-memory",
+        "felt-autonomy"
+      ]
+    },
+    {
+      "id": "branch-memory",
+      "group": "Story and worldbuilding",
+      "title": "Consequences after paths merge",
+      "question": "What survives when two story branches rejoin?",
+      "claim": "Ink can reunite paths at a gather point. Labels on earlier options or gathers let later conditions distinguish which path the player took.",
+      "kind": "implementation",
+      "move": "Rejoin where the action is shared. Carry a specific witnessed act forward and change a later opportunity that depends on who knows about it.",
+      "example": "Both crews board the train. If the courier vouched for a stowaway, the conductor later asks the courier to take responsibility at inspection.",
+      "check": "Play both histories through the same checkpoint, save and reload. Compare inspection dialogue and available answers, including a route that skipped the encounter.",
+      "judge": "What earlier event explains why the conductor approached you?",
+      "limit": "A callback can acknowledge a relationship. It cannot fulfill a promise that the train itself would take a different destination.",
+      "refs": [
+        "ink"
+      ],
+      "tags": [
+        "branching narrative",
+        "branching dialogue",
+        "foldback",
+        "reconvergence",
+        "consequences",
+        "flags",
+        "false choice",
+        "ink",
+        "choices matter"
+      ],
+      "see": [
+        "choice-intent",
+        "story-comprehension"
+      ]
+    },
+    {
+      "id": "world-clues",
+      "group": "Story and worldbuilding",
+      "title": "Environmental storytelling",
+      "question": "Can a player reconstruct the past from either entrance?",
+      "claim": "Jenkins argues that exploratory spaces need overlapping evidence for essential story facts because a player can miss or misread any individual artifact.",
+      "kind": "theory",
+      "move": "Write the inference first. Place different consequences of the same event along independent routes, then reserve optional details for questions of motive.",
+      "example": "The harbor froze before departure. From the quay, loaded boats sit locked in ice. In town, a dated cancellation notice blames the freeze and sends passengers to the heated hall.",
+      "check": "List entry points and routes to the next decision. Remove each optional room in turn and identify the evidence still available before the choice.",
+      "judge": "Why do you think the boats stayed, and which detail led you there?",
+      "limit": "Preserve uncertainty about disputed facts. Redundancy on every detail can resolve a mystery before the player has investigated it.",
+      "refs": [
+        "jenkins"
+      ],
+      "tags": [
+        "environmental storytelling",
+        "worldbuilding",
+        "lore",
+        "clues",
+        "nonlinearity",
+        "exploration",
+        "missed exposition",
+        "backstory"
+      ],
+      "see": [
+        "story-comprehension",
+        "world-stories"
+      ]
+    },
+    {
+      "id": "world-stories",
+      "group": "Story and worldbuilding",
+      "title": "Stories from conflicting needs",
+      "question": "What could cause an unscripted story here?",
+      "claim": "In his analysis of The Sims, Jenkins describes how authored spaces, competing character needs and reactions to events help players create stories through play.",
+      "kind": "theory",
+      "move": "Give two characters incompatible uses for a familiar object. Leave a lasting, observable trace of who got to use it and who adapted.",
+      "example": "The baker needs the only oven at dawn while a potter rushes an order. A late breakfast or a tray of unfired cups tells the next visitor who prevailed.",
+      "check": "Replay the same morning with the oven free, occupied and broken. Trace each character’s next action and confirm the resulting evidence is mutually consistent.",
+      "judge": "How would you tell another player what happened between the neighbors?",
+      "limit": "A private simulation state offers little to interpret. A scripted scene may work better when every player must understand one specific revelation.",
+      "refs": [
+        "jenkins"
+      ],
+      "tags": [
+        "emergent narrative",
+        "systemic storytelling",
+        "worldbuilding",
+        "simulation",
+        "NPC",
+        "sandbox",
+        "character motivation"
+      ],
+      "see": [
+        "world-clues",
+        "branch-memory"
+      ]
+    },
+    {
+      "id": "jump-grace",
+      "group": "Game feel and aesthetics",
+      "title": "Early and late jump inputs",
+      "question": "Are attempted jumps lost before landing or after a ledge?",
+      "claim": "In Celeste, holding jump just before landing can trigger a jump on contact. Coyote time separately permits a jump just after walking off a ledge. Thorson also describes refunding stamina when a late direction changes a wall jump.",
+      "kind": "implementation",
+      "move": "Classify missed presses relative to ground contact. Buffer early intent and extend late eligibility independently. Consume a successful request once and clear it on respawn.",
+      "example": "A runner presses before touching a raft and holds through landing. The buffered jump fires on contact. Stepping off the far edge before pressing uses the separate grace rule.",
+      "check": "Sweep presses across takeoff, landing and both expiry boundaries. Include early release, held input, respawn and a deliberate jump followed by another press. Check for accidental double jumps.",
+      "judge": "Which missed or unexpected jump felt least like the movement you intended?",
+      "limit": "An overly long buffer can commit an action the player has since abandoned. Timing windows also change which gaps are reachable.",
+      "refs": [
+        "maddy"
+      ],
+      "tags": [
+        "game feel",
+        "coyote time",
+        "jump buffering",
+        "platformer",
+        "input lag",
+        "dropped input",
+        "forgiveness",
+        "responsiveness"
+      ],
+      "see": [
+        "felt-competence",
+        "impact-pause"
+      ]
+    },
+    {
+      "id": "impact-pause",
+      "group": "Game feel and aesthetics",
+      "title": "Weight at contact",
+      "question": "Does a heavy strike feel like it passed straight through?",
+      "claim": "Christian Wohlwend describes a short hold on attacker and target at contact in God of War (2018), combined with strong reactions and sound. He discusses the tradeoff between camera movement and tracking other targets.",
+      "kind": "practice",
+      "move": "Prototype a hold on confirmed contact, paired with a distinct recoil pose. Keep misses moving and decide explicitly how queued commands and other threats progress.",
+      "example": "A hammer bites into a shield. The shield tilts at contact and both poses hold briefly. The same arc through empty air carries through uninterrupted.",
+      "check": "Compare hit, miss, block and overlapping targets frame by frame. Verify one damage event per intended hit and replay a dodge pressed during the hold.",
+      "judge": "Where did you feel the resistance, and could you still follow the next threat?",
+      "limit": "A local pause can leave the player exposed to moving hazards. A global pause can disrupt other players’ timing. Test both costs.",
+      "refs": [
+        "impact"
+      ],
+      "tags": [
+        "hit stop",
+        "hitstop",
+        "hit pause",
+        "juice",
+        "combat feedback",
+        "weight",
+        "weak impact",
+        "punch",
+        "melee",
+        "floaty attacks"
+      ],
+      "see": [
+        "reduced-motion",
+        "jump-grace",
+        "cue-priority"
+      ]
+    },
+    {
+      "id": "silhouette-recognition",
+      "group": "Game feel and aesthetics",
+      "title": "Recognition through shape",
+      "question": "Does a new costume disguise a familiar threat?",
+      "claim": "Riot describes preserving a champion’s defining silhouette across alternate appearances in League of Legends. Animation can help recognition but creates dependencies when it too changes.",
+      "kind": "practice",
+      "move": "Identify one characteristic visible at gameplay scale. Preserve its outline and facing direction through costume, stance and animation changes.",
+      "example": "A hook-bearing sentry gains a winter cloak. Cutting back one shoulder keeps the hook clear of the outline while the sentry turns.",
+      "check": "Render the roster as solid shapes at the smallest supported gameplay size. Compare front, rear and wind-up poses against nearby roles and common backgrounds.",
+      "judge": "Which foe would you keep at a distance, and what told you where it was facing?",
+      "limit": "Silhouette checks ignore sound, movement and context. Deliberate disguises may need a different tell that players can learn.",
+      "refs": [
+        "clarity"
+      ],
+      "tags": [
+        "silhouette",
+        "character design",
+        "readability",
+        "costume",
+        "skins",
+        "facing",
+        "enemy recognition",
+        "art direction"
+      ],
+      "see": [
+        "cue-priority",
+        "color-redundancy"
+      ]
+    },
+    {
+      "id": "cue-priority",
+      "group": "Game feel and aesthetics",
+      "title": "Priority in a crowded scene",
+      "question": "Is a harmless effect hiding the action that matters?",
+      "claim": "Riot’s clarity guidance assigns visual and audio emphasis according to gameplay importance, including disruptive attacks. Its audio education material also treats sound as feedback about decisions and surrounding events.",
+      "kind": "practice",
+      "move": "Rank concurrent events by what the player must decide next. Reserve a distinctive onset and clear boundary for the urgent event. Reduce decoration that competes during its warning.",
+      "example": "A harmless harvest burst coincides with a collapsing bridge. Delay the burst’s glitter and shorten its chime so the cracking boards remain visible and audible.",
+      "check": "Replay each cue alone and together at the same camera angle. Compare the first unobscured warning with the last moment an escape can start. Repeat with sound off.",
+      "judge": "Which event drew your attention first, and what did you think you had time to do?",
+      "limit": "Subduing every minor cue can erase useful confirmation. Check whether the player still knows the harvest succeeded.",
+      "refs": [
+        "clarity",
+        "audio"
+      ],
+      "tags": [
+        "visual hierarchy",
+        "VFX",
+        "effects",
+        "telegraph",
+        "visual noise",
+        "too busy",
+        "clutter",
+        "feedback",
+        "SFX",
+        "too many effects"
+      ],
+      "see": [
+        "sound-distance",
+        "direction-captions",
+        "silhouette-recognition"
+      ]
+    },
+    {
+      "id": "sound-distance",
+      "group": "Game feel and aesthetics",
+      "title": "Hearing danger and judging distance",
+      "question": "Can players hear a threat yet misjudge how close it is?",
+      "claim": "In 2020, VALORANT’s audio director described a relatively flat footstep volume curve to keep footsteps audible in busy conditions. He acknowledged a cost to distance judgment.",
+      "kind": "practice",
+      "move": "Test detection and ranging separately. If distance matters, compare volume falloff with a second cue tied to a meaningful range boundary.",
+      "example": "A cave rumble warns of a moving drill. A loose tool rattles when the drill reaches the adjoining tunnel, so proximity has a distinct signal.",
+      "check": "Compare near, far and absent trials in random order across quiet and crowded mixes at a fixed setting. Record missed cues, false alarms and near/far reversals separately.",
+      "judge": "What made you decide it was time to take cover?",
+      "limit": "A range cue can leak hidden information through walls. Apply the same audibility and concealment rules to captions and visible equivalents.",
+      "refs": [
+        "sound"
+      ],
+      "tags": [
+        "audio",
+        "sound design",
+        "footsteps",
+        "spatial audio",
+        "attenuation",
+        "mixing",
+        "masking",
+        "proximity",
+        "distance"
+      ],
+      "see": [
+        "direction-captions",
+        "cue-priority"
+      ]
+    },
+    {
+      "id": "art-direction",
+      "group": "Game feel and aesthetics",
+      "title": "Mood through action and detail",
+      "question": "Do the things players do support the mood of the art?",
+      "claim": "Season’s creative director describes recording a vanishing world alongside a simplified visual treatment and a bittersweet mood. This is an account of creative intent.",
+      "kind": "practice",
+      "move": "Choose a mood and a repeated action that lets the player dwell on it. Simplify one scene around the details that action makes meaningful.",
+      "example": "For a feeling of departure, let a station clerk stamp the final ticket. Keep the worn counter edge and empty coat hooks visible while removing unrelated signage.",
+      "check": "Compare the same interaction with and without a score popup. Check which details remain in frame during the action and whether removing signs impairs navigation.",
+      "judge": "Which details stayed with you after leaving the station, and how did the work feel?",
+      "limit": "Restraint is one aesthetic choice. A crowded market may need abundance, overlapping activity and selective focus to feel alive.",
+      "refs": [
+        "season"
+      ],
+      "tags": [
+        "aesthetics",
+        "art direction",
+        "mood",
+        "visual style",
+        "atmosphere",
+        "tone",
+        "immersion",
+        "thematic coherence"
+      ],
+      "see": [
+        "mixed-emotion",
+        "world-clues",
+        "cue-priority"
+      ]
+    },
+    {
+      "id": "color-redundancy",
+      "group": "Access and inclusion",
+      "title": "Information beyond color",
+      "question": "What becomes impossible when two colors look alike?",
+      "claim": "Xbox Accessibility Guideline 103 calls for a second signifier for crucial color information. It also recommends a nonvisual way to identify critical content even when several visual cues exist.",
+      "kind": "spec",
+      "move": "Name the state being encoded. Map it consistently to a shape or label, then provide a nonvisual route to the same decision.",
+      "example": "A pump’s red and green indicators become a broken ring marked “Closed” and a complete ring marked “Open.” On focus, narration announces the pump name and state.",
+      "check": "Follow the full repair task through diagram, controls, confirmation and error recovery in grayscale. Then use narration without seeing the diagram. Compare the information available at each step.",
+      "judge": "Which pump is still closed, and how did you identify it with your preferred settings?",
+      "limit": "Grayscale is a diagnostic shortcut. It cannot represent every color vision difference or assess the usability of narration.",
+      "refs": [
+        "xag103"
+      ],
+      "tags": [
+        "accessibility",
+        "colorblind",
+        "colour blindness",
+        "red green",
+        "low vision",
+        "screen reader",
+        "nonvisual",
+        "color coding"
+      ],
+      "see": [
+        "inclusive-playtest",
+        "silhouette-recognition"
+      ]
+    },
+    {
+      "id": "direction-captions",
+      "group": "Access and inclusion",
+      "title": "Captions for offscreen events",
+      "question": "What decision disappears when the game is muted?",
+      "claim": "Xbox Accessibility Guideline 104 covers speaker identity, important sounds without visible equivalents and direction when a sound’s origin would otherwise be unclear.",
+      "kind": "spec",
+      "move": "Give captions the same source, timing and concealment rules as the audible cue. Identify changes of speaker and indicate direction only when players could reasonably hear it.",
+      "example": "A grate rattles behind the player while a dispatcher speaks by radio. A directional caption tracks the grate, and the dispatcher’s line stays marked as radio speech.",
+      "check": "Mute the mix and rotate through the event. Check arrow orientation, overlap, subtitle size, persistence and whether a hidden source is named prematurely.",
+      "judge": "What did you think was behind you, and how did you tell which voice was remote?",
+      "limit": "Naming an unseen creature may spoil a reveal. Describe the audible event when the identity is intentionally unknown.",
+      "refs": [
+        "xag104"
+      ],
+      "tags": [
+        "captions",
+        "subtitles",
+        "deaf",
+        "hard of hearing",
+        "accessibility",
+        "directional sound",
+        "muted",
+        "dialogue",
+        "who is speaking",
+        "without audio"
+      ],
+      "see": [
+        "sound-distance",
+        "cue-priority",
+        "inclusive-playtest"
+      ]
+    },
+    {
+      "id": "input-alternatives",
+      "group": "Access and inclusion",
+      "title": "Alternatives to holding and mashing",
+      "question": "Does remapping still leave an impossible gesture?",
+      "claim": "Xbox Accessibility Guideline 107 identifies duration, repetition and simultaneous presses as barriers that can persist after rebinding. It recommends alternatives or bypasses for demanding sequences.",
+      "kind": "spec",
+      "move": "Separate the gameplay decision from the gesture. Offer single-press start and cancel where a hold or repeated input sustains an action, and make the current state visible.",
+      "example": "A player toggles a winch on, steers a crate, then taps again to stop. The interaction menu also works with sequential taps.",
+      "check": "Use only sequential presses to reach the setting, finish the lift, cancel midway and recover after interruption. Verify prompts update after rebinding.",
+      "judge": "When did the controls require more effort than the decision you were making?",
+      "limit": "A toggle adds a state to remember. Keep the original option and show when the action is active, especially after pausing.",
+      "refs": [
+        "xag107"
+      ],
+      "tags": [
+        "motor accessibility",
+        "input remapping",
+        "controls",
+        "toggle",
+        "button mashing",
+        "QTE",
+        "quick time event",
+        "fatigue",
+        "one hand"
+      ],
+      "see": [
+        "difficulty-axes",
+        "inclusive-playtest"
+      ]
+    },
+    {
+      "id": "reduced-motion",
+      "group": "Access and inclusion",
+      "title": "Feedback with camera motion off",
+      "question": "Which events lose their meaning when camera shake is disabled?",
+      "claim": "Xbox Accessibility Guideline 117 recommends avoiding or allowing players to disable effects such as camera shake, head bob and motion blur.",
+      "kind": "spec",
+      "move": "Separate camera displacement from hit confirmation and navigation cues. Give important events a local reaction or stable indicator that survives reduced motion.",
+      "example": "A hull breach normally shakes the view. With shake off, a pressure gauge drops and a seam visibly buckles beside the leak.",
+      "check": "Set motion effects to zero before entering play. Check traversal, impacts, scripted sequences and reloads for forced camera offsets and missing event cues.",
+      "judge": "With your preferred settings, what told you that the hull had failed?",
+      "limit": "Replacing shake with an intense screen flash can introduce another barrier. Let participants retain their preferred settings throughout a session.",
+      "refs": [
+        "xag117"
+      ],
+      "tags": [
+        "motion sickness",
+        "reduced motion",
+        "accessibility",
+        "camera shake",
+        "screen shake",
+        "head bob",
+        "blur",
+        "comfort",
+        "shaky camera",
+        "feeling sick"
+      ],
+      "see": [
+        "impact-pause",
+        "inclusive-playtest"
+      ]
+    },
+    {
+      "id": "inclusive-playtest",
+      "group": "Access and inclusion",
+      "title": "Testing with disabled players",
+      "question": "Who has actually tried the entire access path?",
+      "claim": "Game Accessibility Guidelines recommends involving disabled players early because their experience can surface game-specific obstacles that a generic checklist misses.",
+      "kind": "practice",
+      "move": "Recruit people who use the access method under review. Offer accessible session materials and their usual equipment. Observe the path from launch to the first independent decision.",
+      "example": "A tester can navigate every narrated trading screen after setup. On a fresh profile, the silent language picker prevents reaching narration in the first place.",
+      "check": "Start with a fresh profile and document where assistance was required. Reproduce the blocked step, then repeat with saved settings and after reset.",
+      "judge": "Which step required help you would usually have to arrange for yourself?",
+      "limit": "One participant can establish a real barrier in one setup. They cannot certify every configuration or speak for everyone with a disability.",
+      "refs": [
+        "inclusive",
+        "usability"
+      ],
+      "tags": [
+        "inclusive design",
+        "disabled players",
+        "accessibility testing",
+        "recruitment",
+        "assistive technology",
+        "onboarding",
+        "first launch",
+        "screen narration",
+        "testing with blind players"
+      ],
+      "see": [
+        "playtest-setup",
+        "playtest-evidence",
+        "color-redundancy"
+      ]
+    },
+    {
+      "id": "playtest-setup",
+      "group": "Playtest evidence",
+      "title": "A task that preserves discovery",
+      "question": "Did the moderator accidentally teach the solution?",
+      "claim": "Bromley recommends describing design intent, preserving the context a player would have and keeping tasks broad enough for unanticipated behavior to emerge.",
+      "kind": "practice",
+      "move": "Write down what a first-time player should discover unaided. Start before the relevant teaching moment and give a goal in the player’s language. Record any hints separately.",
+      "example": "To test whether travelers find the route planner, ask them to reach the island before sunset. Asking them to open the map has already supplied part of the answer.",
+      "check": "Compare the script with the actual starting state. Remove terms players have yet to encounter and mark attempts after help as assisted.",
+      "judge": "What were you looking for when you left the dock?",
+      "limit": "A narrowly prescribed task is useful when testing a known control. It cannot also establish whether players would discover that control.",
+      "refs": [
+        "usability"
+      ],
+      "tags": [
+        "playtest",
+        "usability test",
+        "onboarding",
+        "discovery",
+        "task design",
+        "spoiler",
+        "research protocol",
+        "first time user"
+      ],
+      "see": [
+        "playtest-probes",
+        "inclusive-playtest"
+      ]
+    },
+    {
+      "id": "playtest-probes",
+      "group": "Playtest evidence",
+      "title": "Neutral follow-up questions",
+      "question": "How do we learn why someone stopped without giving a hint?",
+      "claim": "Bromley recommends preparing questions around research goals and probing for the event behind a general reaction. A question that signals correctness can influence the rest of the session.",
+      "kind": "practice",
+      "move": "Record the action first. At a natural break, refer to the observed moment without naming your theory, then leave room for the player’s explanation.",
+      "example": "A player circles a locked gate. Ask what they were looking at as they turned. Mentioning a nearby key would change what they search for next.",
+      "check": "Review the prompt for words that supply an answer, reveal hidden information or praise a choice. Mark which later observations might depend on the prompt.",
+      "judge": "What did you expect to happen when you returned to the gate?",
+      "limit": "Speaking during a tense sequence changes the task. Asking later risks memory gaps, so preserve the moment for optional review with consent.",
+      "refs": [
+        "moderation",
+        "interviews"
+      ],
+      "tags": [
+        "moderation",
+        "interview",
+        "leading questions",
+        "bias",
+        "think aloud",
+        "qualitative research",
+        "confusion",
+        "playtesting"
+      ],
+      "see": [
+        "playtest-setup",
+        "playtest-evidence"
+      ]
+    },
+    {
+      "id": "playtest-evidence",
+      "group": "Playtest evidence",
+      "title": "From a report to a finding",
+      "question": "Does one complaint establish a defect?",
+      "claim": "Bromley’s analysis example groups explanations alongside ratings. His usability guidance weighs the impact of a problem, including whether it blocked progress or required intervention.",
+      "kind": "practice",
+      "move": "Keep the observed action, player account, expected rule and reproduced behavior separate. Flag contrary cases. Prioritize confirmed blockers and track subjective preferences as hypotheses.",
+      "example": "One tester calls the ferry broken. A replay shows the game rejected a valid ticket before cutoff. Another tester boarded successfully but disliked the wait. These reports suggest different work.",
+      "check": "Reproduce the rejection from the same save. Check the rule at boarding cutoff and count affected sessions among those that reached it. Preserve contradictory observations.",
+      "judge": "Which part of the wait made it hard to tell whether you could still board?",
+      "limit": "One repeatable failure can justify a fix. A small convenience sample cannot estimate how common either experience is across the audience.",
+      "refs": [
+        "analysis",
+        "usability"
+      ],
+      "tags": [
+        "playtest feedback",
+        "sample size",
+        "n=1",
+        "subjective evidence",
+        "qualitative analysis",
+        "defect",
+        "telemetry",
+        "severity",
+        "triage",
+        "one person complained",
+        "single player feedback"
+      ],
+      "see": [
+        "playtest-probes",
+        "challenge-mastery"
+      ]
+    },
+    {
+      "id": "challenge-mastery",
+      "group": "Playtest evidence",
+      "title": "Challenge fit and mastery",
+      "question": "Can players feel capable yet find the task too easy?",
+      "claim": "The Player Experience Inventory (PXI) separates how well challenge fits the player’s skill from their sense of mastery. A high score on its challenge scale indicates good fit, even if other players find the task easy.",
+      "kind": "study",
+      "move": "Decide which judgment would change the design. Pair the relevant measure with a new task that tests whether players can apply the skill elsewhere.",
+      "example": "An experienced navigator charts every bend with confidence but finds the river too easy. Averaging mastery and challenge fit could make that look like a middling experience.",
+      "check": "Keep the measure and comparison task consistent across builds. Report challenge fit, perceived mastery and success on the new task separately. Label any custom questions.",
+      "judge": "Which parts still took effort? What felt newly within your control?",
+      "limit": "A custom question does not inherit validation from a published instrument. A difference between groups alone cannot identify its cause.",
+      "refs": [
+        "pxi"
+      ],
+      "tags": [
+        "PXI",
+        "survey",
+        "questionnaire",
+        "measurement",
+        "mastery",
+        "challenge",
+        "confidence",
+        "player experience inventory",
+        "difficulty"
+      ],
+      "see": [
+        "felt-competence",
+        "playtest-evidence"
+      ]
+    },
+    {
+      "id": "story-comprehension",
+      "group": "Playtest evidence",
+      "title": "Understanding and wanting more",
+      "question": "Did the player lose the plot or lose interest?",
+      "claim": "Bromley separates narrative comprehension from interest in continuing. He recommends checking understanding early, revisiting it as the presentation changes and accounting for prior exposure.",
+      "kind": "practice",
+      "move": "At a turning point, collect a retelling and a prediction before asking about interest. Compare with the facts the player needs now and the mysteries that should remain open.",
+      "example": "The player believes the bridge keeper fled and wants to know why. If the story requires knowing she stayed behind, curiosity alone conceals a missed fact.",
+      "check": "Record which clues each player actually encountered. Separate fresh and returning players, and recheck comprehension after a realistic break with the playable scene.",
+      "judge": "What do you think the keeper wanted, and what would you like to find out next?",
+      "limit": "A storyboard can expose a missing cause. It cannot reproduce the divided attention of reading a clue while steering through danger.",
+      "refs": [
+        "story"
+      ],
+      "tags": [
+        "narrative playtest",
+        "story comprehension",
+        "appeal",
+        "curiosity",
+        "mystery",
+        "recall",
+        "exposition",
+        "engagement",
+        "hook",
+        "confused by the plot"
+      ],
+      "see": [
+        "world-clues",
+        "choice-intent",
+        "mixed-emotion"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "url": "https://research.aalto.fi/en/publications/negative-emotion-positive-experience-emotionally-moving-moments-i/",
+      "reason": "The publication page was unavailable. The accessible 2015 thesis supplies the reported data here. Do not count the conference record as a replication."
+    },
+    {
+      "url": "https://gamesuserresearch.com/playtest-data-analysis/",
+      "reason": "Service description. The separate worked analysis article explains the method."
+    }
+  ]
+}

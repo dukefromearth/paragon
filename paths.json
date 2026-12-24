@@ -1,0 +1,200 @@
+[
+  {
+    "id": "stuck",
+    "title": "The puzzle has one answer. Why are players guessing?",
+    "steps": [
+      [
+        "answer-uniqueness",
+        "Define which differences count as a new answer. Find a second solution or rule one out."
+      ],
+      [
+        "deduction-path",
+        "Restrict the solver to operations the player has been taught. Locate the first move it cannot justify."
+      ],
+      [
+        "clue-ambiguity",
+        "Check whether the words and images license the same interpretation as the solver."
+      ],
+      [
+        "hint-ladder",
+        "Offer the smallest hint that restores an inference. Have the player explain the next move without prompting."
+      ]
+    ]
+  },
+  {
+    "id": "guard",
+    "title": "How did the guard see me through a wall?",
+    "steps": [
+      [
+        "belief",
+        "Replay two escape routes indistinguishable to the guard. Look for the first change in its target."
+      ],
+      [
+        "behavior-tree",
+        "If the target is sound, check which old action survived the change in perception."
+      ],
+      [
+        "reveal",
+        "If the actor was just created, inspect every observer’s camera and the travel time from cover."
+      ],
+      [
+        "cue-priority",
+        "If the logic holds, ask which sight, sound or call actually told the player they were exposed."
+      ]
+    ]
+  },
+  {
+    "id": "lead",
+    "title": "Why does the first win decide the match?",
+    "steps": [
+      [
+        "snowball",
+        "Replay one changed opening exchange. Trace how that reward becomes future production."
+      ],
+      [
+        "strict-dominance",
+        "Check whether the winner’s next move is always best or whether the opponent has a meaningful response."
+      ],
+      [
+        "audience-balance",
+        "Separate experienced and new opponents. A counter may exist that only veterans can use."
+      ],
+      [
+        "failure-audit",
+        "Ask the losing side when the game felt decided. Compare that moment with the last viable response."
+      ]
+    ]
+  },
+  {
+    "id": "variety",
+    "title": "A thousand maps. Why does every run feel the same?",
+    "steps": [
+      [
+        "expressive-range",
+        "Describe a run by the choices a player faced and compare those descriptions across seeds."
+      ],
+      [
+        "search-content",
+        "Test whether the generator can even express a missing kind of choice."
+      ],
+      [
+        "elites",
+        "Preserve one playable example for each distinct pattern instead of optimizing a single winner."
+      ],
+      [
+        "playtest-probes",
+        "Let a player describe what they changed on the second map. Look for a different plan."
+      ]
+    ]
+  },
+  {
+    "id": "late",
+    "title": "I dodged that. Why did it still hit me?",
+    "steps": [
+      [
+        "counterplay",
+        "Identify the last moment a dodge could change the result in the rules."
+      ],
+      [
+        "shot-history",
+        "Check which historical positions the server used when it resolved the attack."
+      ],
+      [
+        "client-reconciliation",
+        "Replay the local inputs from the last acknowledged state. Locate the first disagreement."
+      ],
+      [
+        "playtest-evidence",
+        "Compare the player’s account with the cue they actually saw at that moment."
+      ]
+    ]
+  },
+  {
+    "id": "grind",
+    "title": "Is the reward broken, or does it just feel that way?",
+    "steps": [
+      [
+        "dry-spell",
+        "Measure long runs of misses under the actual draw rules, including guarantees."
+      ],
+      [
+        "distribution",
+        "Include players who left without receiving anything. Check the long tail."
+      ],
+      [
+        "marginal",
+        "Count which new decisions the next reward makes possible at this stage."
+      ],
+      [
+        "reward-withdrawal",
+        "Test whether the activity remains worth choosing after the incentive disappears."
+      ]
+    ]
+  },
+  {
+    "id": "cooperate",
+    "title": "One person makes all the decisions. Is it still co-op?",
+    "steps": [
+      [
+        "table-authority",
+        "Follow one turn from plan to execution. Who can actually commit the group?"
+      ],
+      [
+        "split-roles",
+        "Ask privately whether delegation was welcome. If someone wanted more say, give them a choice that changes the group’s options."
+      ],
+      [
+        "accessible-chat",
+        "Check that the new coordination burden leaves accessible ways to participate."
+      ],
+      [
+        "felt-autonomy",
+        "Ask each person which outcome changed because of their decision."
+      ]
+    ]
+  },
+  {
+    "id": "throw",
+    "title": "Can a team do better by holding back?",
+    "steps": [
+      [
+        "carryover-incentives",
+        "Change only the final group match. Recompute which earlier scores count and which rivals qualify."
+      ],
+      [
+        "knockout-seeding",
+        "Trace the next opponents in both brackets. Include alternative seeds."
+      ],
+      [
+        "kingmaking",
+        "Check who can choose a rival’s fate while leaving their own position unchanged."
+      ],
+      [
+        "legal-play",
+        "Ask an independent team to optimize the published conditions, then review the strongest legal response."
+      ]
+    ]
+  },
+  {
+    "id": "teach",
+    "title": "How can I teach a new deduction without giving it away?",
+    "steps": [
+      [
+        "construct-deduction",
+        "Pick the inference you want a player to invent. Build a small situation that rewards using it."
+      ],
+      [
+        "nonogram-overlap",
+        "Look at a case where every placement shares one fact. Leave the other choices open."
+      ],
+      [
+        "deduction-path",
+        "Check the first time the intended inference becomes available. Look for shortcuts or a hidden prerequisite."
+      ],
+      [
+        "playtest-probes",
+        "Listen for the player’s explanation before explaining the pattern yourself."
+      ]
+    ]
+  }
+]

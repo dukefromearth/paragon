@@ -1,0 +1,650 @@
+{
+  "title": "Competitive play",
+  "intro": "How do you pair opponents, settle disputed outcomes and keep winning in a player’s interest?",
+  "sources": {
+    "elo": {
+      "title": "FIDE Rating Regulations effective from 1 March 2024",
+      "by": "FIDE",
+      "year": "2024",
+      "url": "https://handbook.fide.com/chapter/B022024",
+      "where": "Table 8.1.2 and arts. 8.3.1–8.3.4"
+    },
+    "glicko": {
+      "title": "Example of the Glicko-2 system",
+      "by": "Mark E. Glickman",
+      "year": "2022",
+      "url": "https://www.glicko.net/glicko/glicko2.pdf",
+      "where": "PDF pp. 1 and 4, rating deviation and inactive periods"
+    },
+    "trueskill": {
+      "title": "TrueSkill · A Bayesian Skill Rating System",
+      "by": "Ralf Herbrich, Tom Minka and Thore Graepel",
+      "year": "2007",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2007/01/NIPS2006_0688.pdf",
+      "where": "§2, team performance model and Figure 1"
+    },
+    "ladder": {
+      "title": "MMR, Rank, and LP",
+      "by": "Laserface, Riot Games",
+      "year": "2026",
+      "url": "https://support.riotgames.com/en-us/league-of-legends/gameplay/mmr-rank-and-lp",
+      "where": "MMR VS Rank, LP and LP Lost (or Won) Due to Cheating"
+    },
+    "expansion": {
+      "title": "GameLift Servers · Allow requirements to relax over time",
+      "by": "Amazon Web Services",
+      "year": "n.d.",
+      "url": "https://docs.aws.amazon.com/gameliftservers/latest/flexmatchguide/match-rulesets-components-expansion.html",
+      "where": "Expansion wait time and the newest ticket"
+    },
+    "latency": {
+      "title": "GameLift Servers · FlexMatch rule types",
+      "by": "Amazon Web Services",
+      "year": "n.d.",
+      "url": "https://docs.aws.amazon.com/gameliftservers/latest/flexmatchguide/match-rules-reference-ruletype.html",
+      "where": "Latency rule, maxLatency and partyAggregation"
+    },
+    "evaluator": {
+      "title": "Evaluator and Synchronizer",
+      "by": "Open Match contributors",
+      "year": "2025",
+      "url": "https://www.open-match.dev/site/docs/guides/evaluator/",
+      "where": "Overlapping Match Profiles and Evaluator"
+    },
+    "score": {
+      "title": "Use the Default Evaluator",
+      "by": "Open Match contributors",
+      "year": "2025",
+      "url": "https://www.open-match.dev/site/docs/tutorials/defaultevaluator/",
+      "where": "Default Evaluator, match scores and collisions"
+    },
+    "swiss": {
+      "title": "Basic rules for Swiss Systems",
+      "by": "FIDE",
+      "year": "2026",
+      "url": "https://handbook.fide.com/chapter/C0401202507",
+      "where": "C.04.1, effective 1 February 2026, arts. 1–6"
+    },
+    "buchholz": {
+      "title": "Play-Off and Tie-Break Regulations",
+      "by": "FIDE",
+      "year": "2026",
+      "url": "https://handbook.fide.com/chapter/TieBreakRegulations032026",
+      "where": "Effective 1 March 2026, arts. 8.1, 9.1, 14 and 16"
+    },
+    "seeds": {
+      "title": "2026 Official Grand Slam Rule Book",
+      "by": "Grand Slam Tennis",
+      "year": "2026",
+      "url": "https://www.world.tennis/media/5986/grand-slam-rulebook-2026-f2.pdf",
+      "where": "PDF pp. 35–36, Procedure for Placing Seeds and draw table"
+    },
+    "carry": {
+      "title": "How to design a multi-stage tournament when some results are carried over?",
+      "by": "László Csató",
+      "year": "2022",
+      "url": "https://arxiv.org/pdf/1712.04183",
+      "where": "arXiv version, §3, Proposition 3.1 and Example 3.1, p. 10"
+    },
+    "advantage": {
+      "title": "Laws of the Game · Law 5, The Referee",
+      "by": "The International Football Association Board",
+      "year": "n.d.",
+      "url": "https://www.theifab.com/laws/latest/the-referee/",
+      "where": "Powers and duties, Advantage and the missed empty-goal example"
+    },
+    "review": {
+      "title": "Laws of the Game · Video Assistant Referee protocol",
+      "by": "The International Football Association Board",
+      "year": "n.d.",
+      "url": "https://www.theifab.com/laws/latest/video-assistant-referee-var-protocol/",
+      "where": "Principles 2–5 and 10, Reviewable decisions and Review procedure"
+    },
+    "repetition": {
+      "title": "FIDE Laws of Chess",
+      "by": "FIDE",
+      "year": "2023",
+      "url": "https://handbook.fide.com/chapter/E012023",
+      "where": "Articles 9.2.1–9.2.2, 9.4–9.5 and 9.6.1, claim timing and automatic draws"
+    },
+    "shotclock": {
+      "title": "Official NBA Playing Rules 2025–26",
+      "by": "National Basketball Association",
+      "year": "2025",
+      "url": "https://cdn.nba.com/manage/2026/01/Official-2025-26-NBA-Playing-Rules.pdf",
+      "where": "Rule 7, sections II and IV(c)–(d), PDF pp. 28–29"
+    },
+    "tennis": {
+      "title": "2026 Rules of Tennis",
+      "by": "International Tennis Federation",
+      "year": "2026",
+      "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf",
+      "where": "Rule 5(b), Tie-break game, PDF p. 8"
+    },
+    "carry-journal": {
+      "title": "How to design a multi-stage tournament when some results are carried over?",
+      "by": "László Csató",
+      "year": "2022",
+      "where": "Published version, OR Spectrum 44, §3 Proposition 1 and Example 1, Table 3. See §4 for weighting.",
+      "url": "https://link.springer.com/article/10.1007/s00291-022-00671-2"
+    },
+    "ehf": {
+      "title": "Men’s EHF EURO 2026 regulations",
+      "by": "European Handball Federation",
+      "year": "2026",
+      "url": "https://www.eurohandball.com/media/4nip5clj/17_regulations-mens-ehf-euro-2026.pdf",
+      "where": "Articles 9.17, 9.23 and 9.24 on advancement and main round ranking"
+    }
+  },
+  "cards": [
+    {
+      "id": "expected-score",
+      "group": "Skill ratings",
+      "title": "Elo updates and expected score",
+      "question": "Why can a draw cost a player rating points?",
+      "claim": "FIDE’s standard rating regulations subtract the expected score from the actual result for each rated game. They sum those differences and multiply by a development coefficient K, with rounding at the rating-period level.",
+      "kind": "spec",
+      "move": "Show the expected score, earned score and applicable coefficient in a rating breakdown. Distinguish the expected fraction of points from the probability of an outright win when draws exist.",
+      "example": "A 100-point favorite has a table expectation of 0.64. A draw scores 0.50. At K = 20 the contribution is −2.8, which rounds to −3 if it is the only game in the period.",
+      "check": "Test an equal-rating draw, a favorite’s draw and an upset. Compare unrounded changes for equal K and symmetric expectations. They should cancel. Round only after summing the period.",
+      "judge": "Can the favorite explain the lost points without interpreting the draw as a penalty?",
+      "limit": "Different coefficients can make updates unequal in magnitude. FIDE’s rating bands and coefficients belong to that chess ruleset.",
+      "refs": [
+        "elo"
+      ],
+      "tags": [
+        "Elo",
+        "expected score",
+        "rating formula",
+        "K factor",
+        "chess",
+        "draw penalty",
+        "upset"
+      ],
+      "see": [
+        "rating-uncertainty",
+        "visible-rank"
+      ]
+    },
+    {
+      "id": "rating-uncertainty",
+      "group": "Skill ratings",
+      "title": "Skill uncertainty after inactivity",
+      "question": "Should a returning veteran immediately lose rating?",
+      "claim": "Glicko-2 tracks a rating, rating deviation and volatility. During an inactive rating period, the deviation grows while the central rating and volatility stay unchanged.",
+      "kind": "theory",
+      "move": "Keep confidence separate from the point estimate. Simulate returns after different absences and check how quickly new results restore useful predictions.",
+      "example": "Two players rated 1600 have deviations of 35 and 120. Glickman’s approximate two-deviation intervals are 1530–1670 and 1360–1840. The estimates differ in precision.",
+      "check": "Run an empty period and inspect all three fields. In a separate sample of returns, compare predicted and observed scores by absence length and rating deviation.",
+      "judge": "Would players understand a provisional placement on return, or would they see it as a loss of earned standing?",
+      "limit": "The interval describes uncertainty about strength. It gives no guarantee about the result of a single game. Rating-period length changes how often uncertainty grows.",
+      "refs": [
+        "glicko"
+      ],
+      "tags": [
+        "Glicko-2",
+        "RD",
+        "rating deviation",
+        "volatility",
+        "rank decay",
+        "uncertainty",
+        "returning player",
+        "placement matches"
+      ],
+      "see": [
+        "expected-score",
+        "team-inference",
+        "visible-rank"
+      ]
+    },
+    {
+      "id": "team-inference",
+      "group": "Skill ratings",
+      "title": "Inferring skill from team results",
+      "question": "Can a win tell which teammate carried the match?",
+      "claim": "TrueSkill models player performances as noisy expressions of skill. It sums performances within each team and uses observed team rankings to update beliefs about individual skills.",
+      "kind": "theory",
+      "move": "Track which players always compete together. Evaluate predictions separately for intact squads, mixed lineups and solo entrants before treating inferred individual skill as portable.",
+      "example": "A duo with modeled contributions 8 and 2 has the same total as 5 and 5. With equal combined uncertainty and no other evidence, the team total alone cannot separate those splits.",
+      "check": "Hold out matches after a roster change. Compare predicted and observed outcomes for players with mostly shared histories against players with varied teammates.",
+      "judge": "Should a season prize recognize the squad’s coordination, individual ability or both?",
+      "limit": "Complementary roles and repeated partnerships can produce value beyond an additive model. A team result alone cannot measure a support player’s causal impact.",
+      "refs": [
+        "trueskill"
+      ],
+      "tags": [
+        "TrueSkill",
+        "Bayesian rating",
+        "team balance",
+        "premade",
+        "carry",
+        "skill attribution",
+        "party matchmaking"
+      ],
+      "see": [
+        "rating-uncertainty",
+        "party-latency",
+        "visible-rank"
+      ]
+    },
+    {
+      "id": "visible-rank",
+      "group": "Skill ratings",
+      "title": "Visible rank and matchmaking rating",
+      "question": "Why do two players in the same division gain different points?",
+      "claim": "Riot describes League of Legends matchmaking rating as a skill estimate used to form games. Visible divisions move through League Points, whose gains and losses can vary with the gap between rank and rating.",
+      "kind": "implementation",
+      "move": "Specify which state resets each season and which state builds matches. Show the reason for an adjustment near the result and record it separately from match outcome.",
+      "example": "Two players return in Silver. One still matches against much stronger opponents and climbs faster on wins. The other starts near their previous level. A shared badge hides that distinction.",
+      "check": "Replay the same results from different initial rank gaps. Plot opponent strength, visible progress and the time each takes to converge. Check what persists at a seasonal reset.",
+      "judge": "Can a player tell whether the badge describes current opposition, progress this season or both?",
+      "limit": "Riot describes a product-specific policy. Its public explanation does not disclose a full formula from which to reconstruct hidden ratings.",
+      "refs": [
+        "ladder"
+      ],
+      "tags": [
+        "MMR",
+        "ranked ladder",
+        "league points",
+        "LP",
+        "season reset",
+        "hidden rating",
+        "rank progression"
+      ],
+      "see": [
+        "expected-score",
+        "rating-uncertainty",
+        "result-repair"
+      ]
+    },
+    {
+      "id": "queue-expansion",
+      "group": "Matchmaking",
+      "title": "Widening a match search",
+      "question": "Why can an old ticket keep missing its chance at a wider search?",
+      "claim": "Amazon GameLift FlexMatch documents expansion based on the newest ticket in an incomplete match. Adding a candidate can restart the wait for a wider search. The clock policy is configurable.",
+      "kind": "implementation",
+      "move": "Log both the oldest wait and the clock that controls relaxation. Replay the same arrivals under different age policies. Decide separately which skill, party and connection constraints may relax.",
+      "example": "Suppose a search widens after 30 seconds. Its first ticket arrives at 0 seconds and its next at 25. Using the newest ticket delays expansion until 55 seconds if nothing else changes.",
+      "check": "Feed a sparse queue with new arrivals just before each expansion. Compare the longest waits, abandoned searches and skill gaps for early and late arrivals.",
+      "judge": "Would players accept a wider skill gap in exchange for a shorter wait if the tradeoff were visible?",
+      "limit": "Relaxation cannot create a missing role or a compatible server. Hard limits still need a timeout and an exit path.",
+      "refs": [
+        "expansion"
+      ],
+      "tags": [
+        "queue time",
+        "matchmaking",
+        "skill gap",
+        "search radius",
+        "ticket age",
+        "starvation",
+        "wait time"
+      ],
+      "see": [
+        "party-latency",
+        "match-conflicts"
+      ]
+    },
+    {
+      "id": "party-latency",
+      "group": "Matchmaking",
+      "title": "Finding a server for the whole party",
+      "question": "Why is one teammate lagging badly in a low-ping match?",
+      "claim": "FlexMatch’s latency rule evaluates locations against a maximum and supports minimum, maximum or average aggregation across party members. The documented default aggregation is the average.",
+      "kind": "implementation",
+      "move": "For each server region, retain each player’s latency alongside the aggregate. If the promise applies to every player, intersect their acceptable region sets before placement.",
+      "example": "Two friends measure 20 and 140 ms east, 85 and 85 ms west. A mean favors east at 80 ms. With a hypothetical 100 ms individual limit, only west qualifies.",
+      "check": "Create opposing regional preferences and an empty intersection. Compare proposed and assigned regions, the worst member’s delay and the handling of missing measurements.",
+      "judge": "Would this group prefer a slightly slower shared location or a warning that one member will play at a disadvantage?",
+      "limit": "Latency fluctuates. A single ping sample cannot capture packet loss or jitter, and an average can be appropriate when the promise is explicitly about the group.",
+      "refs": [
+        "latency"
+      ],
+      "tags": [
+        "ping",
+        "region selection",
+        "premade party",
+        "latency cap",
+        "high lag",
+        "server placement",
+        "match quality"
+      ],
+      "see": [
+        "queue-expansion",
+        "match-conflicts",
+        "team-inference"
+      ]
+    },
+    {
+      "id": "match-conflicts",
+      "group": "Matchmaking",
+      "title": "Conflicting match proposals",
+      "question": "Can picking the best single match leave too many players waiting?",
+      "claim": "Open Match allows overlapping ticket pools. Its documented default evaluator sorts proposals by score and resolves shared tickets in favor of higher-scoring matches.",
+      "kind": "implementation",
+      "move": "Separate generating candidate games from committing assignments. Compare a score-first policy with a policy that values the number of players served, subject to a minimum acceptable quality.",
+      "example": "Proposed duels AB, AC and BD score 10, 9 and 9. Picking AB prevents both others. Choosing AC and BD gives four players a game with no repeated ticket.",
+      "check": "Enumerate compatible subsets for small test pools. Compare matched players, worst match score and old tickets left behind. Assert every committed ticket appears once.",
+      "judge": "How much quality should one pair give up to let another pair play?",
+      "limit": "Scores from different playlists may use incompatible scales. Maximizing a raw sum can reward many unsatisfactory matches.",
+      "refs": [
+        "evaluator",
+        "score"
+      ],
+      "tags": [
+        "Open Match",
+        "overlapping tickets",
+        "duplicate assignment",
+        "greedy algorithm",
+        "matchmaker",
+        "queue throughput",
+        "match quality"
+      ],
+      "see": [
+        "queue-expansion",
+        "party-latency",
+        "swiss-pairing"
+      ]
+    },
+    {
+      "id": "swiss-pairing",
+      "group": "Tournament formats",
+      "title": "Swiss pairings and byes",
+      "question": "How can everyone keep playing without a full round robin?",
+      "claim": "FIDE’s 2026 Swiss basics fix the round count in advance, generally pair participants on equal scores and prohibit repeat encounters. An odd field gets a pairing bye with restrictions on who can receive it.",
+      "kind": "spec",
+      "move": "Build each round from eligible opponent pairs. Treat rematches and bye eligibility as constraints, then consider score proximity and side balance across the entire round.",
+      "example": "Five players remain. A already received a full-point bye. B, C, D and E remain eligible. If C gets this bye, check that A, B, D and E can form two legal matches before committing.",
+      "check": "Enumerate small odd fields with prior encounters and withdrawals. Check no rematches, one eligible bye when needed, and an explanation for every pairing across score groups.",
+      "judge": "Does a player understand why someone with a different score was the nearest legal opponent?",
+      "limit": "These are basic constraints. An official FIDE event also needs its selected pairing system’s ordering, color rules and exceptions. A tiny field can run out of legal opponents.",
+      "refs": [
+        "swiss"
+      ],
+      "tags": [
+        "Swiss system",
+        "tournament rounds",
+        "pairing algorithm",
+        "bye",
+        "rematch",
+        "odd player count",
+        "round robin"
+      ],
+      "see": [
+        "opponent-tiebreak",
+        "knockout-seeding",
+        "match-conflicts"
+      ]
+    },
+    {
+      "id": "opponent-tiebreak",
+      "group": "Tournament formats",
+      "title": "Strength of schedule as a tiebreak",
+      "question": "Why did a player drop a place after finishing their last match?",
+      "claim": "FIDE’s Buchholz sums opponents’ scores. The regulations exclude this family from round robins and specify adjustments for unplayed rounds. Sonneborn-Berger instead weights opponents’ final scores by the points earned against them.",
+      "kind": "spec",
+      "move": "Publish the tiebreak order before play. In live standings, expose each opponent’s contribution and flag totals that can still change.",
+      "example": "Two tied entrants have opponent totals 3 + 2 + 1 and 2 + 2 + 1. Their Buchholz scores are 6 and 5. If only the last opponent in the second list gains a point, the comparison becomes 6–6.",
+      "check": "Recompute all affected standings after one result changes. Include a bye and a forfeit as separate fixtures using the chosen unplayed-round policy. Test the final fallback if scores stay equal.",
+      "judge": "Would the audience prefer credit for facing strong opponents or for actually taking points from them?",
+      "limit": "In a complete single round robin, tied players faced the same field apart from themselves. Summing opponents’ points gives them equal totals.",
+      "refs": [
+        "buchholz"
+      ],
+      "tags": [
+        "Buchholz",
+        "Sonneborn Berger",
+        "tiebreaker",
+        "standings",
+        "opponent strength",
+        "strength of schedule",
+        "Swiss tie"
+      ],
+      "see": [
+        "swiss-pairing",
+        "carryover-incentives"
+      ]
+    },
+    {
+      "id": "knockout-seeding",
+      "group": "Tournament formats",
+      "title": "Seeded knockout brackets",
+      "question": "How early can the top contenders eliminate each other?",
+      "claim": "The 2026 Grand Slam rules place seeds one and two at opposite ends of a main draw. Further seeds are drawn within specified groups into designated slots, combining separation with uncertainty.",
+      "kind": "spec",
+      "move": "Define the earliest permitted meeting for each seed band and verify it against bracket paths. Record the draw inputs and random choices so an organizer can reconstruct it.",
+      "example": "In a 64-slot draw, seeds 1 and 2 occupy slots 1 and 64. Assign seeds 3 and 4 to slots 17 and 48 in either order. Each quarter now contains one of the top four.",
+      "check": "Swap seeds 3 and 4 and advance all four favorites. Check that no pair can meet before a semifinal and that seeds 1 and 2 can meet only in the final.",
+      "judge": "Does protecting favorites improve the climax, or does it make early rounds feel predetermined?",
+      "limit": "Separation protects the ranking supplied to the draw. Stale or incomparable ratings can give protection to the wrong entrants.",
+      "refs": [
+        "seeds"
+      ],
+      "tags": [
+        "seeding",
+        "single elimination",
+        "bracket",
+        "knockout",
+        "draw order",
+        "seed placement",
+        "tennis"
+      ],
+      "see": [
+        "swiss-pairing",
+        "expected-score",
+        "carryover-incentives"
+      ]
+    },
+    {
+      "id": "carryover-incentives",
+      "group": "Tournament formats",
+      "title": "When a bigger win costs points",
+      "question": "Can a team improve its next-stage position by easing off?",
+      "claim": "Csató shows that carrying forward only results against qualifiers can reward a smaller winning margin. The margin can change who qualifies. The EHF’s 2026 rules retain results between teams reaching the main round. The two Csató references are editions of the same study.",
+      "kind": "theory",
+      "move": "Enumerate scorelines around each qualification boundary. Compare the points a qualifying side carries after improving its own result. Trial credit based on all preliminary matches if a better margin hurts.",
+      "example": "Toy format with 3 points per win. Two advance by points, goal difference, then goals scored. B beat A 2–1 and C beat B 1–0. If A beats C 3–2, A and C advance. If A scores once more, A and B advance.",
+      "check": "At 3–2, goal differences are zero. Goals scored rank A (4), C (3), B (2). At 4–2, differences rank A (+1), B (0), C (−1). A carries 3 points then 0. Half of all preliminary points gives A 1.5 either way.",
+      "judge": "Would a spectator understand why a qualified team suddenly stopped attacking, and would the format still feel legitimate?",
+      "limit": "This counterexample depends on selective carryover and the stated ranking rule. It does not establish how often teams exploit the incentive.",
+      "refs": [
+        "carry",
+        "carry-journal",
+        "ehf"
+      ],
+      "tags": [
+        "tanking",
+        "perverse incentive",
+        "strategy proofness",
+        "group stage",
+        "carry over",
+        "goal difference",
+        "sandbagging",
+        "qualification"
+      ],
+      "see": [
+        "opponent-tiebreak",
+        "knockout-seeding"
+      ]
+    },
+    {
+      "id": "advantage-window",
+      "group": "Officiating & rules",
+      "title": "Playing advantage after a foul",
+      "question": "Should a foul immediately stop a promising attack?",
+      "claim": "IFAB Law 5 lets the referee allow play to continue for the offended side’s benefit and return to the offence if that benefit fails to develop promptly. A real scoring chance followed by a miss can still constitute advantage.",
+      "kind": "spec",
+      "move": "Record a pending foul and define what counts as a realized opportunity. Resolve it once, either by restoring the restart or by continuing play. Track any disciplinary ruling separately.",
+      "example": "A runner is fouled and the ball rolls toward a teammate. If an opponent intercepts immediately, return to the foul. If the teammate gets a clear shot and misses, the chance was realized.",
+      "check": "Replay immediate interception, controlled possession, a missed open shot and a goal. Check restart location, score and whether any pending decision remains after each branch.",
+      "judge": "Can players tell why a poor finish lost the chance to take the original free kick?",
+      "limit": "A brief touch may provide no meaningful opportunity. Serious safety incidents can require immediate intervention regardless of tactical benefit.",
+      "refs": [
+        "advantage"
+      ],
+      "tags": [
+        "advantage rule",
+        "football",
+        "soccer",
+        "delayed penalty",
+        "foul",
+        "referee",
+        "play on"
+      ],
+      "see": [
+        "review-authority",
+        "possession-clock"
+      ]
+    },
+    {
+      "id": "review-authority",
+      "group": "Officiating & rules",
+      "title": "Replay review and decision authority",
+      "question": "Who can overturn a disputed result, and when is it final?",
+      "claim": "IFAB’s VAR protocol limits review to specified match-changing incidents. Video officials may recommend review, while the referee initiates it and decides the outcome. Restarting play generally closes review, subject to listed exceptions.",
+      "kind": "spec",
+      "move": "Record an initial decision, eligible incident, evidence window and final authority. Make a provisional score visible during checks and publish the final ruling before applying dependent rewards.",
+      "example": "A flag capture appears valid. A replay shows the carrier crossed out of bounds just before scoring. An official reverses the provisional capture and the respawn system applies one final outcome.",
+      "check": "Feed eligible, ineligible, late and duplicate review requests. Confirm a recommendation alone cannot alter the score and that a finalized ruling applies downstream consequences once.",
+      "judge": "Do both teams know what is under review and which evidence could change the call?",
+      "limit": "Human review interrupts play and requires trustworthy records. A deterministic boundary check can often settle a question directly.",
+      "refs": [
+        "review"
+      ],
+      "tags": [
+        "VAR",
+        "video replay",
+        "appeal",
+        "challenge",
+        "dispute",
+        "referee decision",
+        "provisional result",
+        "esports"
+      ],
+      "see": [
+        "advantage-window",
+        "result-repair",
+        "repetition-draw"
+      ]
+    },
+    {
+      "id": "repetition-draw",
+      "group": "Officiating & rules",
+      "title": "Claimable and automatic draws",
+      "question": "Must the arbiter stop play, or does a player need to claim a draw?",
+      "claim": "Under FIDE rules, a player on move can claim a third occurrence by first recording an intended move and declaring it to the arbiter, or if the position has already occurred at least three times and it is their turn. A fifth occurrence ends the game automatically.",
+      "kind": "spec",
+      "move": "Keep prospective claims separate from completed moves. Preview a declared move against the history without committing it. Distinguish an accepted claim from the automatic terminal event.",
+      "example": "Begin with the usual starting position. Play Nf3, Nf6, Ng1, Ng8 once, then Nf3, Nf6, Ng1. Black can record the intended Ng8 and claim before playing it. If instead Black plays it, White can claim on the resulting position.",
+      "check": "At the prospective claim, confirm the initial board has appeared twice. Branch the test. Accept the correct declaration, or let play continue without a claim until the fifth appearance. Verify a single terminal event.",
+      "judge": "Can a player discover how to claim before touching the piece, and still choose to play on when permitted?",
+      "limit": "This example concerns the cited FIDE rules. A digital platform may implement another procedure. Check the rule set and time control before importing the workflow.",
+      "refs": [
+        "repetition"
+      ],
+      "tags": [
+        "threefold repetition",
+        "fivefold repetition",
+        "infinite loop",
+        "draw claim",
+        "position identity",
+        "chess"
+      ],
+      "see": [
+        "board-repetition",
+        "review-authority",
+        "overtime-service"
+      ]
+    },
+    {
+      "id": "possession-clock",
+      "group": "Officiating & rules",
+      "title": "Shot clocks and changes of possession",
+      "question": "Which events deserve a fresh attack timer?",
+      "claim": "Under NBA Rule 7, a defensive touch without control keeps the shot clock running. A change of possession normally resets it to 24 seconds. An offensive rebound after a missed shot that hit the rim resets it to 14.",
+      "kind": "spec",
+      "move": "Define possession independently of contact. Give the timer explicit transitions for a deflection, a completed turnover and recovery after a qualifying attempt.",
+      "example": "With five minutes left in the period and six seconds on the shot clock, a defender tips a pass. Time keeps running. A clean steal starts 24 seconds. A rim miss recovered by the offense starts 14.",
+      "check": "Replay the three branches plus a miss that never touches the rim. Check the clock trace against each event and repeat near the end of a period where separate timing rules apply.",
+      "judge": "Does the shorter second chance reward an offensive rebound without letting the leader stall?",
+      "limit": "A short reset can make a slow buildup impossible. The NBA timings assume basketball’s court, movement and scoring rules.",
+      "refs": [
+        "shotclock"
+      ],
+      "tags": [
+        "shot clock",
+        "stalling",
+        "basketball",
+        "rebound",
+        "turnover",
+        "possession",
+        "attack timer",
+        "pace"
+      ],
+      "see": [
+        "advantage-window",
+        "overtime-service"
+      ]
+    },
+    {
+      "id": "overtime-service",
+      "group": "Officiating & rules",
+      "title": "Tiebreak service order and win margin",
+      "question": "Who gets the first move when a close match goes into overtime?",
+      "claim": "In the standard ITF tennis tiebreak, the first server plays one point, then service alternates in pairs. Winning requires at least seven points and a lead of two.",
+      "kind": "spec",
+      "move": "Specify the first actor, the repeating turn pattern and the win test independently. Derive the next actor from the number of completed points so reconnects preserve order.",
+      "example": "If A opens, the first six servers are A, B, B, A, A, B. At 6–6 the next two servers are A then B. A score of 7–6 continues and 8–6 ends the game.",
+      "check": "Enumerate point histories through 6–6 and beyond. Verify equal service counts after every even number of points, then swap the opening server and compare outcomes under a modeled serve advantage.",
+      "judge": "Does extended play at a one-point margin build tension or make a scheduled final drag?",
+      "limit": "A two-point margin permits unbounded duration. A hard broadcast deadline requires an explicit alternative ending with its own fairness test.",
+      "refs": [
+        "tennis"
+      ],
+      "tags": [
+        "tennis tiebreak",
+        "overtime",
+        "deuce",
+        "win by two",
+        "first move advantage",
+        "service order",
+        "sudden death"
+      ],
+      "see": [
+        "repetition-draw",
+        "possession-clock"
+      ]
+    },
+    {
+      "id": "result-repair",
+      "group": "Officiating & rules",
+      "title": "Repairing standings after a confirmed violation",
+      "question": "What should happen to innocent players when a result is invalidated later?",
+      "claim": "Riot’s League of Legends policy describes restoring lost League Points to opponents of a confirmed cheater and preserving gains for randomly assigned teammates. It treats intentional premade participation separately.",
+      "kind": "practice",
+      "move": "Define affected parties, evidence requirements and which records can change. Attach a uniquely identified adjustment to the original match. Preserve the original result for audit and inform affected players.",
+      "example": "A player loses 12 ladder points and later earns 20. Restoring the original 12 leaves the later win intact. Processing the same notice twice must still produce a single credit.",
+      "check": "Replay an adjudication twice, once after a promotion and once across a season boundary. Compare the ledger, displayed rank and notifications against the published correction policy.",
+      "judge": "Can a player understand what changed without learning another player’s private account details?",
+      "limit": "Restoring points cannot replay a missed elimination match. Prize, qualification and appeal deadlines need separate rules.",
+      "refs": [
+        "ladder"
+      ],
+      "tags": [
+        "ranked integrity",
+        "cheating compensation",
+        "LP refund",
+        "competitive integrity",
+        "match reversal",
+        "ladder correction",
+        "esports dispute"
+      ],
+      "see": [
+        "visible-rank",
+        "review-authority",
+        "knockout-seeding"
+      ]
+    }
+  ]
+}
