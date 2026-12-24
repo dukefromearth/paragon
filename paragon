@@ -3,12 +3,17 @@
 
 import argparse
 import json
+from pathlib import Path
 import sqlite3
 import sys
 from contextlib import closing
 from catalog import ROOT, KINDS, load, require, summary
 import search
 import vectors
+
+
+# A checkout can be run before installation. Outside it, use the command on PATH.
+COMMAND = "./paragon" if Path.cwd() == ROOT else "paragon"
 
 
 def cli():
@@ -173,7 +178,7 @@ def cli():
             hits,
             [
                 f"{r['id']}  {r['domain']} / {r['group']} · {r['match']}\n  {r['question']}"
-                + ("\n  ./paragon guides " + r["guides"][0] if r["guides"] else "")
+                + (f"\n  {COMMAND} guides " + r["guides"][0] if r["guides"] else "")
                 for r in hits
             ]
             or ["No matches. Try a shorter term or use ask."],
@@ -188,7 +193,7 @@ if __name__ == "__main__":
     try:
         cli()
     except KeyError as e:
-        sys.exit(f"Unknown key {e}. See ./paragon tree or ./paragon find.")
+        sys.exit(f"Unknown key {e}. See {COMMAND} tree or {COMMAND} find.")
     except (ImportError, OSError, ValueError, sqlite3.Error) as e:
         sys.exit(
             f"{e}\nFor local embeddings see README.md. Keyword search needs only the bundled index and Python."

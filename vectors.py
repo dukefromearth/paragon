@@ -138,7 +138,9 @@ def connect(data, path=DB):
         MODEL,
     ):
         conn.close()
-        raise ValueError("Data or model changed. Run ./paragon build.")
+        raise ValueError(
+            "Data or model changed. Rebuild the index with the build command."
+        )
     return conn
 
 

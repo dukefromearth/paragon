@@ -90,6 +90,25 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(len(rows) + 1, len(self.data["cards"]))
         self.assertTrue(all(-1 <= r["similarity"] <= 1 for r in rows))
 
+    def test_guide_hint_outside_checkout(self):
+        with tempfile.TemporaryDirectory() as other:
+            output = subprocess.check_output(
+                [
+                    sys.executable,
+                    "-S",
+                    str(catalog.ROOT / "paragon"),
+                    "find",
+                    "alpha player",
+                    "-n",
+                    "1",
+                ],
+                cwd=other,
+                text=True,
+            )
+            self.assertEqual(
+                output.splitlines()[-1].strip(), "paragon guides cooperate"
+            )
+
     def test_read_only_cli_without_third_party_libraries(self):
         def run(*args):
             result = subprocess.check_output(
