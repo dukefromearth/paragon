@@ -1,145 +1,60 @@
-"""Offline artifact, retrieval and editing contracts, independent of the model runtime."""
+"""Acceptance tests against real imported documents when installed."""
 
 import json
-from pathlib import Path
-import shutil
-import subprocess
-import sys
-import tempfile
 import unittest
 
-import catalog
-import search
-import vectors
+import ingest
+import library
 
 
-class AtlasTests(unittest.TestCase):
+class Discovery(unittest.TestCase):
+    def test_every_topic_can_resolve(self):
+        docs = ingest.manifest()
+        topics = json.loads((library.ROOT / "topics.json").read_text())
+        seen = set()
+        for k, info in topics.items():
+            self.assertRegex(k, r"^[a-z][a-z0-9-]*$")
+            self.assertTrue(info["search"])
+            self.assertTrue(info["documents"])
+            seen.update(info["documents"])
+        self.assertEqual(seen, set(docs))
+        for path in json.loads((library.ROOT / "paths.json").read_text()).values():
+            self.assertTrue(set(path) <= set(topics))
+
+
+@unittest.skipUnless(library.DB.is_file(), "Import and build the local collection")
+class Research(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data = catalog.load()
-        cls.db = vectors.connect(cls.data)
+        cls.db = library.connect()
+        cls.addClassCleanup(cls.db.close)
 
-    @classmethod
-    def tearDownClass(cls):
-        cls.db.close()
-
-    def test_database(self):
-        vectors.verify(self.data)
-        for table, field in (("cards", "entry"), ("sources", "record")):
-            rows = self.db.execute(f"select id, {field} from {table}")
-            self.assertEqual({k: json.loads(v) for k, v in rows}, self.data[table])
-
-    def test_tree_reaches_every_entry_once(self):
-        ids = [
-            cid
-            for branch in self.data["tree"].values()
-            for group in branch["groups"].values()
-            for cid in group
-        ]
-        self.assertCountEqual(ids, self.data["cards"].keys())
-
-    def test_citations_have_evidence(self):
-        rows = self.db.execute(
-            "select distinct source from citations join vectors on card=owner where facet='evidence'"
+    def test_no_provenance_projection(self):
+        for i, h, t in self.db.execute("SELECT id,heading,text FROM passages"):
+            self.assertNotRegex(h + t, r"(?i)https?:\s*//|www\.", f"p{i}")
+        self.assertFalse(
+            self.db.execute(
+                "SELECT name FROM sqlite_master WHERE name in ('cards','citations','sources')"
+            ).fetchall()
         )
-        self.assertEqual(set(k for (k,) in rows), set(self.data["sources"]))
 
-    def test_ambiguous_tag_and_filters(self):
-        rows = search.find(self.data, self.db, "alpha player")
-        self.assertEqual(rows[0]["id"], "split-roles")
-        self.assertIn("cooperate", rows[0]["guides"])
-        filtered = search.find(self.data, self.db, "alpha player", domain="engineering")
-        self.assertTrue(filtered)
-        self.assertTrue(all(r["domain"] == "engineering" for r in filtered))
-
-    def test_query_punctuation(self):
-        self.assertEqual(search.find(self.data, self.db, '-":()'), [])
+    def test_all_topics_have_text_and_vectors(self):
+        report = library.verify(self.db)
+        self.assertEqual(report["vectors"], report["passages"])
+        actual = {t for (t,) in self.db.execute("SELECT DISTINCT topic FROM topics")}
         self.assertEqual(
-            search.find(self.data, self.db, "A* heuristic")[0]["id"], "heuristic"
+            actual, set(json.loads((library.ROOT / "topics.json").read_text()))
         )
 
-    def test_semantic_matches_are_labeled_without_word_overlap(self):
-        class SimulatedEncoder:
-            def search(self, text):
-                return [("reconfigure", "topic", 0.22)]
-
-        rows = search.find(
-            self.data, self.db, "How do I boil soup?", SimulatedEncoder()
-        )
-        self.assertFalse(rows[0]["keyword_overlap"])
-        self.assertIn("warning", rows[0])
-
-    def test_vector_neighbors(self):
-        rows = search.related(self.data, self.db, "dry-spell")
-        self.assertNotIn("dry-spell", {r["id"] for r in rows})
-        self.assertEqual(len(rows) + 1, len(self.data["cards"]))
-        self.assertTrue(all(-1 <= r["similarity"] <= 1 for r in rows))
-
-    def test_guide_hint_outside_checkout(self):
-        with tempfile.TemporaryDirectory() as other:
-            output = subprocess.check_output(
-                [
-                    sys.executable,
-                    "-S",
-                    str(catalog.ROOT / "paragon"),
-                    "find",
-                    "alpha player",
-                    "-n",
-                    "1",
-                ],
-                cwd=other,
-                text=True,
-            )
-            self.assertEqual(
-                output.splitlines()[-1].strip(), "paragon guides cooperate"
-            )
-
-    def test_read_only_cli_without_third_party_libraries(self):
-        def run(*args):
-            result = subprocess.check_output(
-                [sys.executable, "-S", str(catalog.ROOT / "paragon"), *args, "--json"],
-                cwd=catalog.ROOT.parent,
-            )
-            return json.loads(result)
-
-        entry = run("show", "nonogram-overlap")
-        self.assertEqual(set(entry["citations"]), set(entry["refs"]))
-        self.assertIn("answer-uniqueness", entry["see"])
-        self.assertTrue(run("find", "quarterbacking"))
-        self.assertTrue(run("near", "snowball"))
-
-    def test_reject_bad_data(self):
-        with tempfile.TemporaryDirectory() as temp:
-            dst = Path(temp)
-            shutil.copytree(catalog.ROOT / "data", dst / "data")
-            shutil.copy(catalog.ROOT / "paths.json", dst)
-            shutil.copy(catalog.ROOT / "RESEARCH.md", dst)
-            path = dst / "data/systems.json"
-            original = path.read_text(encoding="utf-8")
-            for key, bad in [
-                ("see", ["no-such-topic"]),
-                ("refs", ["missing"]),
-                ("refs", []),
-                ("claim", ""),
-                ("kind", "fact"),
-            ]:
-                with self.subTest(key=key, bad=bad):
-                    source = json.loads(original)
-                    source["cards"][0][key] = bad
-                    path.write_text(json.dumps(source), encoding="utf-8")
-                    with self.assertRaises(ValueError):
-                        catalog.load(dst)
-            path.write_text(
-                original.replace("https://", "javascript:", 1), encoding="utf-8"
-            )
-            with self.assertRaises(ValueError):
-                catalog.load(dst)
-
-    def test_stale_index(self):
-        changed = dict(self.data, paths=[])
-        with self.assertRaisesRegex(ValueError, "changed"):
-            vectors.connect(changed)
-
-
-if __name__ == "__main__":
-    unittest.main()
+    def test_real_text_search(self):
+        for q, expected in [
+            ("coyote time", "after leaving a ledge"),
+            ("b2Shape", "b2Shape"),
+            ("failure attribution", "attribution"),
+        ]:
+            with self.subTest(q=q):
+                rows = library.lexical(self.db, q, limit=5)
+                self.assertIn(
+                    expected.lower(),
+                    " ".join(library.read(self.db, k)["text"] for k in rows).lower(),
+                )

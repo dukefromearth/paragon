@@ -1,74 +1,67 @@
-"""End-to-end checks with only the standard library, an empty home and no model cache."""
+"""CLI behavior with a small, offline research collection."""
 
 import json
-import os
-import sqlite3
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
-import catalog
-import vectors
+
+import library
 
 
 class OfflineCLI(unittest.TestCase):
-    def run_cli(self, *args):
-        with tempfile.TemporaryDirectory() as home:
-            raw = subprocess.check_output(
-                [sys.executable, "-BS", str(catalog.ROOT / "paragon"), *args, "--json"],
-                cwd=home,
-                env=dict(os.environ, HOME=home, HF_HOME=home),
-            )
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        for file in ("library.py", "paragon", "examples.py"):
+            shutil.copy(library.ROOT / file, self.root)
+        library.build(
+            [
+                (1, 1, "Physics", "Recover from a bad landing."),
+                (1, 1, "Physics", "Use the buffer."),
+            ],
+            [("systems", "landing", 1)],
+            self.root / ".research" / "paragon.db",
+        )
+        (self.root / "topics.json").write_text('{"landing":{"search":"landing"}}')
+
+    def cli(self, *args):
+        raw = subprocess.check_output(
+            [sys.executable, "-BS", str(self.root / "paragon"), *args, "--json"],
+            env={"HOME": str(self.root)},
+            cwd=self.root,
+        )
         return json.loads(raw)
 
-    def test_complete_index(self):
-        d = catalog.load()
-        export = self.run_cli("index", "--vectors")
-        for key, value in d.items():
-            self.assertEqual(export[key], value, key)
-        self.assertEqual(export["summary"]["citations"], len(d["sources"]))
+    def test_research_not_cards(self):
+        result = self.cli("find", "bad landing")[0]
         self.assertEqual(
-            export["summary"]["citation_links"],
-            sum(len(c["refs"]) for c in d["cards"].values()),
+            result,
+            {"id": "p1", "heading": "Physics", "text": "Recover from a bad landing."},
         )
-        self.assertEqual(len(export["evidence"]), 5)
-        self.assertTrue(export["research"])
-        self.assertEqual(len(export["examples"]), 5)
-        expected = set(catalog.passages(d))
-        for r in export["passages"]:
-            expected.remove((r["owner"], r["facet"], r["passage"]))
-            self.assertEqual(len(r["embedding"]), vectors.DIM)
-        self.assertFalse(expected)
+        self.assertEqual(self.cli("show", "landing")[0], result)
+        self.assertEqual(
+            self.cli("show", "p1", "--context", "1")[1]["text"], "Use the buffer."
+        )
+        self.assertEqual(self.cli("index")[0], result)
+        self.assertEqual(self.cli("tree"), {"systems": ["landing"]})
 
-    def test_preserved_reference_tools(self):
-        d = catalog.load()
-        self.assertEqual(self.run_cli("sources", "--excluded"), d["excluded"])
-        self.assertEqual(self.run_cli("notes")["research"], d["research"])
-        c = d["cards"]["split-roles"]
-        self.assertEqual(set(self.run_cli("sources", c["title"])), set(c["refs"]))
-        self.assertEqual(set(self.run_cli("sources", "split-roles")), set(c["refs"]))
+    def test_check_requires_semantic_coverage(self):
+        result = subprocess.run(
+            [sys.executable, "-BS", str(self.root / "paragon"), "check"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("semantic index", result.stderr)
 
-    def test_worked_example(self):
-        result = self.run_cli("examples", "dry-spell", "tries=2", "rate=50")
-        self.assertAlmostEqual(result["results"]["no_drop_percent"], 25.0)
-
-    def test_changed_content_rejected(self):
-        import shutil
-
-        with tempfile.TemporaryDirectory() as root:
-            path = Path(root) / "index.db"
-            for statement in (
-                "UPDATE terms SET body='' WHERE id='belief'",
-                "UPDATE cards SET entry='{}' WHERE id='belief'",
-                "UPDATE metadata SET value='[]' WHERE key='tree'",
-                "UPDATE sources SET url='invalid'",
-            ):
-                with self.subTest(change=statement):
-                    shutil.copyfile(catalog.DB, path)
-                    db = sqlite3.connect(path)
-                    with db:
-                        db.execute(statement)
-                    db.close()
-                    with self.assertRaises(ValueError):
-                        vectors.verify(catalog.load(), path)
+    def test_examples_still_local(self):
+        self.assertAlmostEqual(
+            self.cli("examples", "dry-spell", "tries=2", "rate=50")["results"][
+                "no_drop_percent"
+            ],
+            25,
+        )

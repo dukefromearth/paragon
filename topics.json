@@ -1,0 +1,1195 @@
+{
+  "goals": {
+    "search": "Outcomes and stakes victory objective score",
+    "documents": [
+      "systems/classic"
+    ]
+  },
+  "open-goals": {
+    "search": "Self-directed play sandbox creative play expression",
+    "documents": [
+      "systems/goals"
+    ]
+  },
+  "verbs": {
+    "search": "Mechanics as actions verbs interaction affordance",
+    "documents": [
+      "systems/mechanics"
+    ]
+  },
+  "feeling": {
+    "search": "From rules to feelings game loop co-op fun",
+    "documents": [
+      "systems/mda"
+    ]
+  },
+  "emergence": {
+    "search": "Progression and emergence replayability progression systemic",
+    "documents": [
+      "systems/emergence"
+    ]
+  },
+  "legal-play": {
+    "search": "The strongest legal move stalling dominant strategy exploit",
+    "documents": [
+      "systems/play"
+    ]
+  },
+  "snowball": {
+    "search": "Compounding advantages rich get richer runaway leader positive feedback",
+    "documents": [
+      "systems/leverage"
+    ]
+  },
+  "delayed-balance": {
+    "search": "Recovery and oscillation rubber banding adaptive difficulty negative feedback",
+    "documents": [
+      "systems/leverage"
+    ]
+  },
+  "stock-flow": {
+    "search": "Sources, transfers and sinks game economy currency inflation",
+    "documents": [
+      "systems/economies"
+    ]
+  },
+  "overflow": {
+    "search": "Full inventories inventory capacity loot",
+    "documents": [
+      "systems/pools"
+    ]
+  },
+  "marginal": {
+    "search": "Value of the next unit reward curve loot diminishing returns",
+    "documents": [
+      "systems/economies"
+    ]
+  },
+  "auction": {
+    "search": "Prices discovered in play bidding trading market",
+    "documents": [
+      "systems/economies"
+    ]
+  },
+  "dry-spell": {
+    "search": "Randomness and dry streaks rng bad luck randomness",
+    "documents": [
+      "systems/probability"
+    ]
+  },
+  "counterplay": {
+    "search": "Responses before and during an attack unfair telegraph boss",
+    "documents": [
+      "systems/counterplay"
+    ]
+  },
+  "audience-balance": {
+    "search": "Balance by audience win rate meta matchmaking",
+    "documents": [
+      "systems/balance"
+    ]
+  },
+  "distribution": {
+    "search": "Averages that hide friction analytics metrics average",
+    "documents": [
+      "systems/metrics"
+    ]
+  },
+  "layout": {
+    "search": "Test the topology first level design greybox blockout",
+    "documents": [
+      "systems/layout"
+    ]
+  },
+  "circulation": {
+    "search": "Routes and shortcuts navigation level flow backtracking",
+    "documents": [
+      "systems/flow"
+    ]
+  },
+  "reveal": {
+    "search": "Believable encounter placement spawn enemy pop in",
+    "documents": [
+      "systems/director"
+    ]
+  },
+  "intensity": {
+    "search": "Peaks and recovery pacing tension ai director",
+    "documents": [
+      "systems/director"
+    ]
+  },
+  "failure-audit": {
+    "search": "Attribution after defeat failure difficulty retry",
+    "documents": [
+      "systems/failure"
+    ]
+  },
+  "branch-state": {
+    "search": "Consequences after branches rejoin narrative branching story",
+    "documents": [
+      "systems/ink"
+    ]
+  },
+  "legible-model": {
+    "search": "Visible bottlenecks factory simulation pipes",
+    "documents": [
+      "systems/pipeline"
+    ]
+  },
+  "reconfigure": {
+    "search": "Changing a running system crafting automation recipe",
+    "documents": [
+      "systems/assembly"
+    ]
+  },
+  "kingmaking": {
+    "search": "The player who decides the winner kingmaker kingmaking three player",
+    "documents": [
+      "systems/disruption",
+      "systems/kingmaking"
+    ]
+  },
+  "felt-autonomy": {
+    "search": "Ownership of a goal motivation autonomy self determination theory",
+    "documents": [
+      "experience/ryan"
+    ]
+  },
+  "felt-competence": {
+    "search": "Competence and controls competence mastery learning curve",
+    "documents": [
+      "experience/ryan"
+    ]
+  },
+  "felt-connection": {
+    "search": "Relatedness in co-op relatedness social bonds multiplayer",
+    "documents": [
+      "experience/ryan"
+    ]
+  },
+  "reward-withdrawal": {
+    "search": "Interest after a reward ends intrinsic motivation extrinsic rewards grind",
+    "documents": [
+      "experience/deci"
+    ]
+  },
+  "mixed-emotion": {
+    "search": "Sadness and appreciation emotion sadness grief",
+    "documents": [
+      "experience/bopp"
+    ]
+  },
+  "flow-routes": {
+    "search": "Player-selected challenge flow state challenge skill balance boredom",
+    "documents": [
+      "experience/chen",
+      "experience/traffic",
+      "experience/flow"
+    ]
+  },
+  "flow-inference": {
+    "search": "Limits of adaptive difficulty telemetry frustration difficulty scaling",
+    "documents": [
+      "experience/chen"
+    ]
+  },
+  "tension-release": {
+    "search": "Recovery after a peak pacing tension suspense",
+    "documents": [
+      "experience/booth"
+    ]
+  },
+  "difficulty-axes": {
+    "search": "Independent difficulty settings difficulty settings assist mode accessibility",
+    "documents": [
+      "experience/xag108"
+    ]
+  },
+  "choice-intent": {
+    "search": "Intent before consequences agency dialogue choices player intention",
+    "documents": [
+      "experience/short"
+    ]
+  },
+  "branch-memory": {
+    "search": "Consequences after paths merge branching narrative branching dialogue foldback",
+    "documents": [
+      "experience/ink"
+    ]
+  },
+  "world-clues": {
+    "search": "Environmental storytelling environmental storytelling worldbuilding lore",
+    "documents": [
+      "experience/jenkins"
+    ]
+  },
+  "world-stories": {
+    "search": "Stories from conflicting needs emergent narrative systemic storytelling worldbuilding",
+    "documents": [
+      "experience/jenkins"
+    ]
+  },
+  "jump-grace": {
+    "search": "Early and late jump inputs game feel coyote time jump buffering",
+    "documents": [
+      "experience/maddy"
+    ]
+  },
+  "impact-pause": {
+    "search": "Weight at contact hit stop hitstop hit pause",
+    "documents": [
+      "experience/impact"
+    ]
+  },
+  "silhouette-recognition": {
+    "search": "Recognition through shape silhouette character design readability",
+    "documents": [
+      "experience/clarity"
+    ]
+  },
+  "cue-priority": {
+    "search": "Priority in a crowded scene visual hierarchy VFX effects",
+    "documents": [
+      "experience/clarity",
+      "experience/audio"
+    ]
+  },
+  "sound-distance": {
+    "search": "Hearing danger and judging distance audio sound design footsteps",
+    "documents": [
+      "experience/sound"
+    ]
+  },
+  "art-direction": {
+    "search": "Mood through action and detail aesthetics art direction mood",
+    "documents": [
+      "experience/season"
+    ]
+  },
+  "color-redundancy": {
+    "search": "Information beyond color accessibility colorblind colour blindness",
+    "documents": [
+      "experience/xag103"
+    ]
+  },
+  "direction-captions": {
+    "search": "Captions for offscreen events captions subtitles deaf",
+    "documents": [
+      "experience/xag104"
+    ]
+  },
+  "input-alternatives": {
+    "search": "Alternatives to holding and mashing motor accessibility input remapping controls",
+    "documents": [
+      "experience/xag107"
+    ]
+  },
+  "reduced-motion": {
+    "search": "Feedback with camera motion off motion sickness reduced motion accessibility",
+    "documents": [
+      "experience/xag117"
+    ]
+  },
+  "inclusive-playtest": {
+    "search": "Testing with disabled players inclusive design disabled players accessibility testing",
+    "documents": [
+      "experience/inclusive",
+      "experience/usability"
+    ]
+  },
+  "playtest-setup": {
+    "search": "A task that preserves discovery playtest usability test onboarding",
+    "documents": [
+      "experience/usability"
+    ]
+  },
+  "playtest-probes": {
+    "search": "Neutral follow-up questions moderation interview leading questions",
+    "documents": [
+      "experience/moderation",
+      "experience/interviews"
+    ]
+  },
+  "playtest-evidence": {
+    "search": "From a report to a finding playtest feedback sample size n=1",
+    "documents": [
+      "experience/analysis",
+      "experience/usability"
+    ]
+  },
+  "challenge-mastery": {
+    "search": "Challenge fit and mastery PXI survey questionnaire",
+    "documents": [
+      "experience/pxi"
+    ]
+  },
+  "story-comprehension": {
+    "search": "Understanding and wanting more narrative playtest story comprehension appeal",
+    "documents": [
+      "experience/story"
+    ]
+  },
+  "answer-uniqueness": {
+    "search": "Test the answer players must submit logic puzzle unique solution ambiguity",
+    "documents": [
+      "strategy/sudoku-clues",
+      "strategy/stepwise"
+    ]
+  },
+  "deduction-path": {
+    "search": "Prove a route using taught rules no guessing logical deduction naked single",
+    "documents": [
+      "strategy/sudoku-clues",
+      "strategy/stepwise"
+    ]
+  },
+  "puzzle-difficulty": {
+    "search": "Find the bottleneck in an easy rule set difficulty curve perceived difficulty pacing",
+    "documents": [
+      "strategy/sudoku-rating"
+    ]
+  },
+  "hint-ladder": {
+    "search": "Give a hint that leaves work to do progressive hints hint system scaffolding",
+    "documents": [
+      "strategy/stepwise"
+    ]
+  },
+  "clue-ambiguity": {
+    "search": "Expose competing interpretations early ambiguous clues false lead unfair puzzle",
+    "documents": [
+      "strategy/puzzle-hunts"
+    ]
+  },
+  "feedback-partitions": {
+    "search": "Measure what a probe can reveal deduction game feedback information gain",
+    "documents": [
+      "strategy/mastermind"
+    ]
+  },
+  "exact-cover": {
+    "search": "Turn tiling into exact cover tiling polyomino combinatorial puzzle",
+    "documents": [
+      "strategy/dancing-links"
+    ]
+  },
+  "symmetry-count": {
+    "search": "Count genuinely distinct solutions equivalence mirrored solutions rotation",
+    "documents": [
+      "strategy/dancing-links"
+    ]
+  },
+  "push-deadlock": {
+    "search": "Distinguish a bad push from a lost level sokoban crate softlock",
+    "documents": [
+      "strategy/sokoban",
+      "strategy/deadlocks"
+    ]
+  },
+  "push-reachability": {
+    "search": "Preserve access to the back of a crate spatial reasoning sokoban flood fill",
+    "documents": [
+      "strategy/sokoban"
+    ]
+  },
+  "virtual-connection": {
+    "search": "Prove a connection before spending a move hex connection game board tactics",
+    "documents": [
+      "strategy/hex",
+      "strategy/mohex"
+    ]
+  },
+  "swap-opening": {
+    "search": "Price the opening with a side choice first player advantage pie rule opening balance",
+    "documents": [
+      "strategy/hex",
+      "strategy/mohex"
+    ]
+  },
+  "board-repetition": {
+    "search": "Recognize a repeated position chess threefold repetition fivefold",
+    "documents": [
+      "strategy/chess"
+    ]
+  },
+  "opening-hand": {
+    "search": "Count hands that can actually play deck building card game brick",
+    "documents": [
+      "strategy/hypergeometric",
+      "strategy/variance"
+    ]
+  },
+  "card-advantage": {
+    "search": "Separate card count from usable options two for one tempo resource trade",
+    "documents": [
+      "strategy/advantage"
+    ]
+  },
+  "bluff-incentives": {
+    "search": "Find the price of calling a bluff bluffing hidden role poker",
+    "documents": [
+      "strategy/kuhn",
+      "strategy/mixing"
+    ]
+  },
+  "shared-conventions": {
+    "search": "Check what a teammate thinks a signal means cooperative games coordination limited communication",
+    "documents": [
+      "strategy/hanabi"
+    ]
+  },
+  "chance-nodes": {
+    "search": "Separate luck from an opponent’s decision expectimax chance node randomness",
+    "documents": [
+      "strategy/expectimax",
+      "strategy/expectimax-text"
+    ]
+  },
+  "strict-dominance": {
+    "search": "Check whether one option always wins dominant strategy dominated action always pick",
+    "documents": [
+      "strategy/dominance"
+    ]
+  },
+  "nash-equilibria": {
+    "search": "Look for stable but disappointing play nash equilibrium coordination game best response",
+    "documents": [
+      "strategy/nash",
+      "strategy/dominance"
+    ]
+  },
+  "mixed-strategy": {
+    "search": "Solve for the rival’s indifference mixed strategy randomization bluff",
+    "documents": [
+      "strategy/mixing",
+      "strategy/nash"
+    ]
+  },
+  "repeated-cooperation": {
+    "search": "Test the return on keeping a promise cooperation betrayal prisoner’s dilemma",
+    "documents": [
+      "strategy/reciprocity",
+      "strategy/dominance"
+    ]
+  },
+  "backward-induction": {
+    "search": "Test whether a threat will be carried out credible threat commitment backward induction",
+    "documents": [
+      "strategy/sequential"
+    ]
+  },
+  "minimax-value": {
+    "search": "Find what a move guarantees minimax negamax game tree",
+    "documents": [
+      "strategy/alpha-beta"
+    ]
+  },
+  "alpha-beta-pruning": {
+    "search": "Skip branches that cannot improve a choice alpha beta pruning minimax",
+    "documents": [
+      "strategy/alpha-beta"
+    ]
+  },
+  "uct-selection": {
+    "search": "Choose which branch gets another simulation mcts monte carlo tree search uct",
+    "documents": [
+      "strategy/uct",
+      "strategy/ismcts"
+    ]
+  },
+  "hidden-traps": {
+    "search": "Stress-test a rare winning reply shallow trap tactical blunder search horizon",
+    "documents": [
+      "strategy/traps",
+      "strategy/uct"
+    ]
+  },
+  "information-sets": {
+    "search": "Stop a bot from acting on hidden facts imperfect information hidden cards cheating ai",
+    "documents": [
+      "strategy/ismcts"
+    ]
+  },
+  "knights-and-knaves": {
+    "search": "Test the whole statement of a liar truth table knights and knaves liar",
+    "documents": [
+      "logic/truth"
+    ]
+  },
+  "transitive-clues": {
+    "search": "Carry an either-or clue across categories logic grid zebra puzzle either or",
+    "documents": [
+      "logic/logic-grid"
+    ]
+  },
+  "mine-subtraction": {
+    "search": "Subtract one clue’s unknown cells from another minesweeper subset subtraction set difference",
+    "documents": [
+      "logic/mines"
+    ]
+  },
+  "naked-subsets": {
+    "search": "Reserve three digits without placing them sudoku naked triple naked pair",
+    "documents": [
+      "logic/naked"
+    ]
+  },
+  "sudoku-x-wing": {
+    "search": "Eliminate a digit with an X-Wing sudoku x-wing x wing",
+    "documents": [
+      "logic/fish"
+    ]
+  },
+  "kakuro-crossings": {
+    "search": "Use a crossing sum to fix the order kakuro cross sums combinations",
+    "documents": [
+      "logic/kakrule",
+      "logic/kakuro"
+    ]
+  },
+  "cage-repeats": {
+    "search": "Determine where a cage may repeat a digit calcudoku kenken latin square",
+    "documents": [
+      "logic/calc"
+    ]
+  },
+  "tower-sightlines": {
+    "search": "Pin the tallest tower using both views skyscrapers towers sightline",
+    "documents": [
+      "logic/tower"
+    ]
+  },
+  "construct-deduction": {
+    "search": "Build a puzzle around a chosen inference puzzle construction handcrafted puzzle deduction chain",
+    "documents": [
+      "logic/city",
+      "logic/construct",
+      "logic/tower"
+    ]
+  },
+  "binary-row": {
+    "search": "Teach the optional no-duplicate rule binary puzzle binairo takuzu",
+    "documents": [
+      "logic/unruly"
+    ]
+  },
+  "nonogram-overlap": {
+    "search": "Fill only the overlap between legal runs nonogram picross griddler",
+    "documents": [
+      "logic/nonogram",
+      "logic/webpbn"
+    ]
+  },
+  "boundary-logic": {
+    "search": "Test an edge run against the next line nonogram edge logic boundary",
+    "documents": [
+      "logic/webpbn",
+      "logic/nonogram"
+    ]
+  },
+  "picture-difficulty": {
+    "search": "Measure what the picture actually asks players to infer nonogram puzzle generator solver difficulty",
+    "documents": [
+      "logic/nonopaper",
+      "logic/nonostudy"
+    ]
+  },
+  "slitherlink-edges": {
+    "search": "Turn a forbidden edge into a forced path slitherlink loop puzzle vertex degree",
+    "documents": [
+      "logic/slith",
+      "logic/slithtips"
+    ]
+  },
+  "loop-errata": {
+    "search": "Repair a loop puzzle while keeping its first insight slitherlink multiple solutions puzzle construction",
+    "documents": [
+      "logic/mebane",
+      "logic/harris",
+      "logic/slith"
+    ]
+  },
+  "island-isolation": {
+    "search": "Reject a locally complete island group hashi hashiwokakero bridges",
+    "documents": [
+      "logic/hashi",
+      "logic/bridges"
+    ]
+  },
+  "numberlink-coverage": {
+    "search": "Decide whether paths must fill the grid numberlink arukone flow",
+    "documents": [
+      "logic/numberlink",
+      "logic/numberlink-sheet",
+      "logic/numberlink-note"
+    ]
+  },
+  "sea-corridor": {
+    "search": "Keep a route open for the sea nurikabe islands sea",
+    "documents": [
+      "logic/nuri"
+    ]
+  },
+  "hitori-sandwich": {
+    "search": "Prove a cell must stay white hitori shading contradiction",
+    "documents": [
+      "logic/hitorirule",
+      "logic/hitori"
+    ]
+  },
+  "light-sources": {
+    "search": "Find the last legal source of light akari light up lamps",
+    "documents": [
+      "logic/akari"
+    ]
+  },
+  "rectangle-factors": {
+    "search": "Eliminate rectangles by shape and location shikaku rectangle partition factors",
+    "documents": [
+      "logic/shik"
+    ]
+  },
+  "tent-matching": {
+    "search": "Test a one-to-one assignment tents and trees bipartite matching allocation",
+    "documents": [
+      "logic/tents"
+    ]
+  },
+  "sliding-parity": {
+    "search": "Catch an impossible sliding puzzle before release sliding puzzle 15 puzzle fifteen",
+    "documents": [
+      "logic/sliding"
+    ]
+  },
+  "path-cost": {
+    "search": "Shortest versus cheapest pathfinding bfs dijkstra",
+    "documents": [
+      "worlds/astar"
+    ]
+  },
+  "heuristic": {
+    "search": "Safe shortcuts in A* a star a* heuristic",
+    "documents": [
+      "worlds/astar"
+    ]
+  },
+  "shared-routes": {
+    "search": "One destination, many units many agents flow field tower defense",
+    "documents": [
+      "worlds/flow-fields"
+    ]
+  },
+  "hex-grid": {
+    "search": "Hexagonal movement hex grid axial range",
+    "documents": [
+      "worlds/hex"
+    ]
+  },
+  "steer": {
+    "search": "Goals, steering and locomotion npc movement arrival",
+    "documents": [
+      "worlds/steering"
+    ]
+  },
+  "flock": {
+    "search": "Crowd motion boids crowd swarm",
+    "documents": [
+      "worlds/steering"
+    ]
+  },
+  "behavior-tree": {
+    "search": "Interruptible decisions behavior tree behaviour tree npc",
+    "documents": [
+      "worlds/behavior-tree"
+    ]
+  },
+  "belief": {
+    "search": "What a guard could know stealth cheating omniscient",
+    "documents": [
+      "worlds/behavior-tree"
+    ]
+  },
+  "memory": {
+    "search": "Memories versus inferences npc language model llm",
+    "documents": [
+      "worlds/generative-agents"
+    ]
+  },
+  "agent-test": {
+    "search": "Progress before victory llm evaluation benchmark",
+    "documents": [
+      "worlds/balrog"
+    ]
+  },
+  "self-training": {
+    "search": "Learning from self-play traces generative agent self improvement reward hacking",
+    "documents": [
+      "worlds/sima"
+    ]
+  },
+  "noise": {
+    "search": "Terrain at multiple scales procedural generation noise terrain",
+    "documents": [
+      "worlds/terrain"
+    ]
+  },
+  "partition": {
+    "search": "Rooms before corridors dungeon bsp procedural generation",
+    "documents": [
+      "worlds/partition"
+    ]
+  },
+  "grammar": {
+    "search": "Generate structure before detail grammar l-system procedural narrative",
+    "documents": [
+      "worlds/grammar"
+    ]
+  },
+  "quest-plan": {
+    "search": "Keys behind their own locks softlock lock and key solvability",
+    "documents": [
+      "worlds/planning"
+    ]
+  },
+  "tiles": {
+    "search": "Local patterns, global failures wave function collapse wfc tiles",
+    "documents": [
+      "worlds/wfc"
+    ]
+  },
+  "constraints": {
+    "search": "Generate under constraints asp answer set programming solver",
+    "documents": [
+      "worlds/constraints"
+    ]
+  },
+  "search-content": {
+    "search": "Searchable representations evolution mutation fitness function",
+    "documents": [
+      "worlds/search"
+    ]
+  },
+  "expressive-range": {
+    "search": "A thousand seeds, one decision repetitive procedural generation variety",
+    "documents": [
+      "worlds/evaluation"
+    ]
+  },
+  "elites": {
+    "search": "Keep alternatives alive map elites quality diversity archive",
+    "documents": [
+      "worlds/map-elites"
+    ]
+  },
+  "co-create": {
+    "search": "Keep the designer in control mixed initiative editor creator",
+    "documents": [
+      "worlds/mixed-initiative"
+    ]
+  },
+  "hazard": {
+    "search": "Dangerous ground or forbidden ground lava dangerous terrain npc ai",
+    "documents": [
+      "worlds/weighted"
+    ]
+  },
+  "fixed-ticks": {
+    "search": "Fixed steps and catch-up game loop fixed timestep delta time",
+    "documents": [
+      "engineering/timestep"
+    ]
+  },
+  "render-interpolation": {
+    "search": "Rendering between physics ticks physics interpolation jitter camera shake",
+    "documents": [
+      "engineering/timestep"
+    ]
+  },
+  "pause-clocks": {
+    "search": "Pause and slow-motion clocks pause menu timescale time scale",
+    "documents": [
+      "engineering/timescale"
+    ]
+  },
+  "replay-divergence": {
+    "search": "Finding the first divergent tick determinism desync debugging",
+    "documents": [
+      "engineering/repeatability"
+    ]
+  },
+  "swept-collision": {
+    "search": "Fast projectiles and tunneling CCD bullet through wall missed collision",
+    "documents": [
+      "engineering/physics"
+    ]
+  },
+  "sensor-crossings": {
+    "search": "Trigger crossings between ticks trigger volume sensor overlap",
+    "documents": [
+      "engineering/sensors",
+      "engineering/physics"
+    ]
+  },
+  "collision-masks": {
+    "search": "Collision masks and group overrides collision layers bitmask category bits",
+    "documents": [
+      "engineering/filter",
+      "engineering/physics"
+    ]
+  },
+  "tile-seams": {
+    "search": "Snags at tile seams ghost collision tilemap gets stuck",
+    "documents": [
+      "engineering/chain"
+    ]
+  },
+  "camera-margins": {
+    "search": "Camera follow margins 2d camera dead zone deadzone",
+    "documents": [
+      "engineering/camera"
+    ]
+  },
+  "camera-obstruction": {
+    "search": "Third-person camera obstruction spring arm camera clipping occlusion",
+    "documents": [
+      "engineering/spring"
+    ]
+  },
+  "depth-precision": {
+    "search": "Depth precision at distance z fighting z-fighting depth buffer",
+    "documents": [
+      "engineering/depth"
+    ]
+  },
+  "alpha-edges": {
+    "search": "Premultiplied alpha and sprite edges alpha blending premultiplied sprite halo",
+    "documents": [
+      "engineering/alpha"
+    ]
+  },
+  "linear-light": {
+    "search": "Color textures and data textures gamma correction sRGB color space",
+    "documents": [
+      "engineering/gamma"
+    ]
+  },
+  "stride-phase": {
+    "search": "Footfall timing in blended motion blend tree normalized time locomotion",
+    "documents": [
+      "engineering/blend"
+    ]
+  },
+  "foot-lock": {
+    "search": "Foot plants and inverse kinematics IK foot sliding footskate",
+    "documents": [
+      "engineering/plant"
+    ]
+  },
+  "root-travel": {
+    "search": "Root motion and collision authority root motion animation snap back capsule mismatch",
+    "documents": [
+      "engineering/root"
+    ]
+  },
+  "client-reconciliation": {
+    "search": "Local prediction and reconciliation server reconciliation client prediction rubberbanding",
+    "documents": [
+      "engineering/latency",
+      "engineering/prediction"
+    ]
+  },
+  "snapshot-buffer": {
+    "search": "Smoothing remote players snapshot interpolation jitter buffer packet loss",
+    "documents": [
+      "engineering/snapshot"
+    ]
+  },
+  "shot-history": {
+    "search": "Lag compensation and shots behind cover lag compensation hitscan shot around corner",
+    "documents": [
+      "engineering/latency",
+      "engineering/lag"
+    ]
+  },
+  "rollback-state": {
+    "search": "Rollback and repeated effects rollback netcode GGPO fighting game",
+    "documents": [
+      "engineering/ggpo",
+      "engineering/sync",
+      "engineering/repeatability"
+    ]
+  },
+  "component-boundaries": {
+    "search": "Components for independent capabilities component pattern composition entity component system",
+    "documents": [
+      "engineering/component"
+    ]
+  },
+  "simultaneous-updates": {
+    "search": "Simultaneous actions and update order update order double buffering race condition",
+    "documents": [
+      "engineering/update-method"
+    ]
+  },
+  "event-payload": {
+    "search": "Facts in queued events event queue event bus observer",
+    "documents": [
+      "engineering/event-queue"
+    ]
+  },
+  "restore-links": {
+    "search": "Restoring identities and relationships save game load order serialization",
+    "documents": [
+      "engineering/save"
+    ]
+  },
+  "save-migration": {
+    "search": "Save schema evolution save compatibility old saves migration",
+    "documents": [
+      "engineering/proto"
+    ]
+  },
+  "atomic-checkpoint": {
+    "search": "Crash-safe checkpoints save corruption autosave power loss",
+    "documents": [
+      "engineering/atomic"
+    ]
+  },
+  "gpu-bottleneck": {
+    "search": "Separating CPU and GPU bottlenecks profiling CPU bound GPU bound",
+    "documents": [
+      "engineering/profile"
+    ]
+  },
+  "frame-pacing": {
+    "search": "Presentation pacing and input latency frame pacing input latency vsync",
+    "documents": [
+      "engineering/pacing"
+    ]
+  },
+  "duplicate-reward": {
+    "search": "One hit, two payouts rollback double counting duplicate coins",
+    "documents": [
+      "engineering/ggpo",
+      "engineering/retries"
+    ]
+  },
+  "split-roles": {
+    "search": "Asymmetric cooperation co-op quarterbacking alpha player",
+    "documents": [
+      "social/harris",
+      "social/split"
+    ]
+  },
+  "table-authority": {
+    "search": "Authority over a move GM game master tabletop RPG",
+    "documents": [
+      "social/roll"
+    ]
+  },
+  "group-cost": {
+    "search": "Who carries a team through risk? group checks dice pool teamwork",
+    "documents": [
+      "social/team"
+    ]
+  },
+  "commons-talk": {
+    "search": "Renegotiating a shared limit social dilemma commons free rider",
+    "documents": [
+      "social/commons"
+    ]
+  },
+  "treaty-commitment": {
+    "search": "Promises and binding actions diplomacy negotiation binding deals",
+    "documents": [
+      "social/diplomacy"
+    ]
+  },
+  "trade-access": {
+    "search": "Trading under a boycott trade barter negotiation",
+    "documents": [
+      "social/trade"
+    ]
+  },
+  "last-trade": {
+    "search": "Why trade on the final turn? endgame final round last turn",
+    "documents": [
+      "social/end"
+    ]
+  },
+  "private-rulings": {
+    "search": "Private questions in hidden roles hidden roles secret identity social deduction",
+    "documents": [
+      "social/clock"
+    ]
+  },
+  "after-elimination": {
+    "search": "A stake after elimination player elimination spectator downtime",
+    "documents": [
+      "social/clock"
+    ]
+  },
+  "table-boundaries": {
+    "search": "Revisable limits on shared fiction session zero consent X card",
+    "documents": [
+      "social/boundary",
+      "social/consent"
+    ]
+  },
+  "team-pings": {
+    "search": "Coordination without a microphone ping system nonverbal communication squad commands",
+    "documents": [
+      "social/ping"
+    ]
+  },
+  "accessible-chat": {
+    "search": "Two-way accessible communication accessibility deaf non-speaking",
+    "documents": [
+      "social/xag119",
+      "social/xag120"
+    ]
+  },
+  "social-presence": {
+    "search": "Company without a party MMO alone together ambient multiplayer",
+    "documents": [
+      "social/alone"
+    ]
+  },
+  "guild-overlap": {
+    "search": "When guild members can meet MMORPG guild community",
+    "documents": [
+      "social/guild"
+    ]
+  },
+  "community-norms": {
+    "search": "Norms before a newcomer speaks new players community standards harassment",
+    "documents": [
+      "social/norms"
+    ]
+  },
+  "commendation-bias": {
+    "search": "What a commendation rewards behavior incentives endorsement sportsmanship",
+    "documents": [
+      "social/honor"
+    ]
+  },
+  "moderation-reasons": {
+    "search": "Understandable moderation decisions online moderation ban suspension",
+    "documents": [
+      "social/fair"
+    ]
+  },
+  "audience-power": {
+    "search": "Spectator influence audience participation livestream Twitch",
+    "documents": [
+      "social/audience",
+      "social/poll"
+    ]
+  },
+  "expected-score": {
+    "search": "Elo updates and expected score Elo expected score rating formula",
+    "documents": [
+      "competition/elo"
+    ]
+  },
+  "rating-uncertainty": {
+    "search": "Skill uncertainty after inactivity Glicko-2 RD rating deviation",
+    "documents": [
+      "competition/glicko"
+    ]
+  },
+  "team-inference": {
+    "search": "Inferring skill from team results TrueSkill Bayesian rating team balance",
+    "documents": [
+      "competition/trueskill"
+    ]
+  },
+  "visible-rank": {
+    "search": "Visible rank and matchmaking rating MMR ranked ladder league points",
+    "documents": [
+      "competition/ladder"
+    ]
+  },
+  "queue-expansion": {
+    "search": "Widening a match search queue time matchmaking skill gap",
+    "documents": [
+      "competition/expansion"
+    ]
+  },
+  "party-latency": {
+    "search": "Finding a server for the whole party ping region selection premade party",
+    "documents": [
+      "competition/latency"
+    ]
+  },
+  "match-conflicts": {
+    "search": "Conflicting match proposals Open Match overlapping tickets duplicate assignment",
+    "documents": [
+      "competition/evaluator",
+      "competition/score"
+    ]
+  },
+  "swiss-pairing": {
+    "search": "Swiss pairings and byes Swiss system tournament rounds pairing algorithm",
+    "documents": [
+      "competition/swiss"
+    ]
+  },
+  "opponent-tiebreak": {
+    "search": "Strength of schedule as a tiebreak Buchholz Sonneborn Berger tiebreaker",
+    "documents": [
+      "competition/buchholz"
+    ]
+  },
+  "knockout-seeding": {
+    "search": "Seeded knockout brackets seeding single elimination bracket",
+    "documents": [
+      "competition/seeds"
+    ]
+  },
+  "carryover-incentives": {
+    "search": "When a bigger win costs points tanking perverse incentive strategy proofness",
+    "documents": [
+      "competition/carry",
+      "competition/carry-journal",
+      "competition/ehf"
+    ]
+  },
+  "advantage-window": {
+    "search": "Playing advantage after a foul advantage rule football soccer",
+    "documents": [
+      "competition/advantage"
+    ]
+  },
+  "review-authority": {
+    "search": "Replay review and decision authority VAR video replay appeal",
+    "documents": [
+      "competition/review"
+    ]
+  },
+  "repetition-draw": {
+    "search": "Claimable and automatic draws threefold repetition fivefold repetition infinite loop",
+    "documents": [
+      "competition/repetition"
+    ]
+  },
+  "possession-clock": {
+    "search": "Shot clocks and changes of possession shot clock stalling basketball",
+    "documents": [
+      "competition/shotclock"
+    ]
+  },
+  "overtime-service": {
+    "search": "Tiebreak service order and win margin tennis tiebreak overtime deuce",
+    "documents": [
+      "competition/tennis"
+    ]
+  },
+  "result-repair": {
+    "search": "Repairing standings after a confirmed violation ranked integrity cheating compensation LP refund",
+    "documents": [
+      "competition/ladder"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+[
+["I left the platform one instant ago and pressed jump, yet my avatar just falls.","experience/maddy","coyote|after leaving"],
+["Can a platformer remember the button pressed just before I touch the floor?","experience/maddy","buffering|before landing"],
+["My third person view clips into a wall behind the player.","engineering/spring","spring"],
+["Is the player to blame for losing, or was it my game's fault?","systems/failure","responsib|attribut|own fault"],
+["Do playtesters reveal anything if I tell them where to click?","experience/usability|experience/moderation|experience/interviews","bias|leading|task|ask"],
+["Deliver a sound request later so systems don't have to call each other immediately.","engineering/event-queue","audio|sound"],
+["A client fires at an opponent who already moved away on the server. Can the hit still count?","engineering/lag","shot|hit|shoot|rewind"],
+["What happens when a simulation cannot keep up with real time?","engineering/timestep","spiral"],
+["Can a chess king castle across an attacked square?","strategy/chess|competition/repetition","castling"],
+["How does a Swiss tournament decide which opponents I should face?","competition/swiss","pair|score"],
+["How can I avoid a duplicate operation when my service retries?","engineering/retries","idempot|retry"],
+["Can an observer tell a player every move to make during a board game?","social/harris|social/roll|social/diplomacy","alpha|dominan|leader|quarterback|direct"],
+["What is the safest way to draw a route through a hexagonal grid?","worlds/hex","line|path"],
+["How does a physicist simulate extremely fast projectiles passing through thin walls?","engineering/physics|engineering/sensors|engineering/chain","tunnel|bullet|continuous"],
+["How do I handle an accidental second press if using a screen reader?","experience/xag107|experience/xag108","press|input"],
+["Can I fill every cell in a nonogram even when several placements are possible?","logic/nonogram","overlap|block|fill"]
+]

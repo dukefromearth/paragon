@@ -1,267 +1,229 @@
 #!/usr/bin/env python3
-"""Explore the local game design atlas, its evidence and its experiments."""
+"""Search and open locally indexed game research."""
 
 import argparse
-from contextlib import closing
 import json
-from pathlib import Path
+import os
+import re
 import sqlite3
 import sys
+from contextlib import closing
+from pathlib import Path
 
-from catalog import ROOT, KINDS, load, require, summary
 import examples
-import search
-import vectors
+import library
 
-COMMAND = "./paragon" if Path.cwd() == ROOT else "paragon"
+ROOT = library.ROOT
 COMMANDS = {
-    "tree": "browse domains, groups and entry IDs",
-    "index": "list all entries or export the complete dataset with --json",
-    "find": "search by keywords",
-    "ask": "search local vectors and keywords",
-    "show": "open an entry, its evidence and related decisions",
-    "near": "find related entries by vector",
-    "sources": "look up references by author, title, section, entry or ID",
-    "guides": "trace a question across domains",
-    "examples": "list or run worked examples with optional NAME=VALUE inputs",
-    "notes": "read evidence definitions and research notes",
-    "check": "verify the local collection, search index and encoder",
-    "build": "rebuild the SQLite index from local files",
+    "tree": "browse domains and topics",
+    "index": "list topics or export local passage text with --json",
+    "find": "search research text with BM25",
+    "ask": "search research text using local embeddings and BM25",
+    "show": "read a passage by ID or open a topic",
+    "near": "find similar passages",
+    "guides": "browse related topics",
+    "examples": "run a separate calculation",
+    "check": "check the local research database",
+    "fetch": "download missing research and model files for a build",
+    "build": "rebuild from local documents and models without network access",
 }
 
 
 def parse():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
-    for name, help_text in COMMANDS.items():
-        s = sub.add_parser(name, help=help_text, description=help_text)
-        s.add_argument(
-            "--json", action="store_true", help="write machine-readable results"
-        )
+    for name, description in COMMANDS.items():
+        p = sub.add_parser(name, help=description, description=description)
+        p.add_argument("--json", action="store_true")
+        if name in ("show", "near"):
+            p.add_argument("id")
+        if name == "show":
+            p.add_argument(
+                "--context",
+                type=int,
+                default=0,
+                help="include this many adjacent passages on each side",
+            )
+        if name in ("ask", "find"):
+            p.add_argument("query")
+            p.add_argument("--domain")
+        if name in ("ask", "find", "near", "show"):
+            p.add_argument("-n", "--limit", type=int, default=4)
+        if name == "tree":
+            p.add_argument("domain", nargs="?")
+        if name in ("examples", "guides"):
+            p.add_argument("id", nargs="?")
+        if name == "examples":
+            p.add_argument("inputs", nargs="*")
+        if name == "fetch":
+            p.add_argument(
+                "--refresh",
+                action="store_true",
+                help="re-fetch previously imported texts",
+            )
         if name == "index":
-            s.add_argument(
-                "--vectors",
-                action="store_true",
-                help="include each 384-component embedding in --json",
+            p.add_argument(
+                "--vectors", action="store_true", help="include embeddings in JSON"
             )
-        elif name == "tree":
-            s.add_argument("domain", nargs="?")
-            s.add_argument("group", nargs="?")
-        elif name == "sources":
-            s.add_argument("query", nargs="?", default="")
-            s.add_argument(
-                "--excluded",
-                action="store_true",
-                help="list excluded leads and reasons",
-            )
-        elif name in ("find", "ask"):
-            s.add_argument("query")
-            s.add_argument("--domain")
-            s.add_argument("--kind", choices=KINDS)
-            if name == "ask":
-                s.add_argument(
-                    "--facet",
-                    choices=vectors.FACETS,
-                    help="limit the vector comparison",
-                )
-        elif name in ("show", "near"):
-            s.add_argument("id")
-        elif name in ("guides", "examples"):
-            s.add_argument("id", nargs="?")
-            if name == "examples":
-                s.add_argument("inputs", nargs="*", metavar="NAME=VALUE")
-        if name in ("find", "ask", "near"):
-            count = s.add_mutually_exclusive_group()
-            count.add_argument("-n", "--limit", type=int, default=6)
-            count.add_argument(
-                "--all", action="store_true", help="remove the result limit"
-            )
-    return parser.parse_args()
+    a = parser.parse_args()
+    if getattr(a, "limit", 1) < 1 or getattr(a, "context", 0) < 0:
+        parser.error("choose a positive limit and nonnegative context")
+    return a
 
 
-def tree_view(data, domain, group):
-    branches = data["tree"]
-    if not domain:
-        rows = {
-            k: dict(
-                title=b["title"],
-                intro=b["intro"],
-                entries=sum(map(len, b["groups"].values())),
+def topics(db):
+    out = {}
+    for domain, topic in db.execute(
+        "SELECT DISTINCT domain,topic FROM topics ORDER BY domain,topic"
+    ):
+        out.setdefault(domain, []).append(topic)
+    return out
+
+
+def topic_hits(db, key, n):
+    aliases = json.loads((ROOT / "topics.json").read_text())
+    if key not in aliases:
+        raise ValueError("Unknown topic or passage. Try paragon tree or paragon find.")
+    ids = library.lexical(db, aliases[key]["search"], topic=key, limit=n)
+    if not ids:
+        ids = [
+            i
+            for (i,) in db.execute(
+                "SELECT id FROM passages WHERE doc IN (SELECT doc FROM topics WHERE topic=?) ORDER BY id LIMIT ?",
+                (key, n),
             )
-            for k, b in branches.items()
-        }
-        return rows, [
-            f"{k:14} {r['title']} ({r['entries']})  {r['intro']}"
-            for k, r in rows.items()
         ]
-    groups = branches[domain]["groups"]
-    if not group:
-        return {g: len(ids) for g, ids in groups.items()}, [
-            f"{g} ({len(ids)})" for g, ids in groups.items()
-        ]
-    rows = [dict(id=k, title=data["cards"][k]["title"]) for k in groups[group]]
-    return rows, [r["id"] + "  " + r["title"] for r in rows]
+    return ids
 
 
-def index_lines(d):
-    for slug, b in d["tree"].items():
-        yield f"\n{b['title']}  [{slug}]"
-        yield b["intro"]
-        for group, ids in b["groups"].items():
-            yield "  " + group
-            for cid in ids:
-                c = d["cards"][cid]
-                yield f"    {cid}  {c['title']}  [{c['kind']}]"
+def lookup(db, a):
+    if a.cmd in ("find", "ask"):
+        if a.domain and a.domain not in topics(db):
+            raise ValueError("Unknown domain. Try paragon tree.")
+        ids = library.lexical(db, a.query, domain=a.domain, limit=max(80, a.limit))
+        if a.cmd == "ask" and re.search(r"\w", a.query):
+            import semantic
 
-
-def cite(r):
-    return f"{r['by']} ({r['year']}). {r['title']} · {r['where']}\n  {r['url']}"
-
-
-def source_view(d, q, excluded):
-    needle = q.casefold()
-    if excluded:
-        items = [x for x in d["excluded"] if needle in " ".join(x.values()).casefold()]
-        return items, [f"{x['domain']}  {x['url']}\n  {x['reason']}" for x in items]
-    rows = {}
-    for sid, r in d["sources"].items():
-        values = [
-            sid,
-            r["title"],
-            r["by"],
-            r["year"],
-            r["url"],
-            r["where"],
-            *r["cards"],
-        ]
-        values.extend(d["cards"][cid]["title"] for cid in r["cards"])
-        if needle in " ".join(values).casefold():
-            rows[sid] = r
-    return rows, [
-        sid + "  " + cite(r) + "\n  " + ", ".join(r["cards"]) for sid, r in rows.items()
-    ]
-
-
-def entry_view(d, cid):
-    c = d["cards"][cid]
-    cited = {k: d["sources"][k] for k in c["refs"]}
-    lines = [
-        d["tree"][c["domain"]]["title"] + " / " + c["group"] + " / " + c["title"],
-        c["question"],
-        "",
-        "Evidence · " + c["kind"] + "    " + c["claim"],
-        *[cite(r) for r in cited.values()],
-        "",
-    ]
-    for label, k in [
-        ("Try", "move"),
-        ("Example", "example"),
-        ("Check", "check"),
-        ("Judge", "judge"),
-        ("Limit", "limit"),
-    ]:
-        lines.append(label + "    " + c[k])
-    guides = [g["id"] for g in d["paths"] if any(k == cid for k, _ in g["steps"])]
-    lines += ["\nTags    " + ", ".join(c["tags"]), "See    " + ", ".join(c["see"])]
-    if guides:
-        lines.append("Investigations    " + ", ".join(guides))
-    if cid in d["examples"]:
-        lines.append(f"Run    {COMMAND} examples {cid}")
-    return dict(
-        c, citations=cited, guides=guides, experiment=d["examples"].get(cid)
-    ), lines
-
-
-def lookup(a, d):
-    require(a.limit > 0, "Choose a positive result count")
-    limit = None if a.all else a.limit
-    with closing(vectors.connect(d)) as conn:
-        if a.cmd == "near":
-            require(a.id in d["cards"], "Unknown entry")
-            rows = search.related(d, conn, a.id)[:limit]
-            return rows, [f"{r['id']}  {r['title']}  ({r['similarity']})" for r in rows]
-        require(not a.domain or a.domain in d["tree"], "Unknown domain")
-        semantic = vectors.Semantic(conn) if a.cmd == "ask" else None
-        hits = search.find(
-            d, conn, a.query, semantic, a.domain, a.kind, getattr(a, "facet", None)
-        )[:limit]
-    lines = [hits[0]["warning"]] if hits and "warning" in hits[0] else []
-    for r in hits:
-        lines.append(
-            f"{r['id']}  {r['domain']} / {r['group']} · {r['match']}\n  {r['question']}"
-        )
-        for guide in r["guides"]:
-            lines.append(f"  {COMMAND} guides {guide}")
-    return hits, lines or ["No matches. Try a shorter term or use ask."]
-
-
-def execute(a, d):
-    if a.cmd in ("check", "build"):
-        if a.cmd == "build":
-            vectors.build(d)
+            ranks = semantic.Ranking(db, a.domain)
+            ids = library.fuse(ids, ranks.search(a.query, max(80, a.limit)))
+    else:
+        if re.fullmatch(r"p[1-9][0-9]*", a.id):
+            i = int(a.id[1:])
+            if a.cmd == "show":
+                return library.context(db, i, a.context)
+            ids = [i]
         else:
-            vectors.verify(d)
-        info = summary(d)
-        labels = {"citations": "references", "citation_links": "citation links"}
-        return info, [f"{labels.get(k, k)}  {v}" for k, v in info.items()]
-    if a.cmd == "index":
-        require(a.json or not a.vectors, "Use --vectors with --json")
-        return vectors.export(d, a.vectors) if a.json else None, index_lines(d)
-    if a.cmd == "tree":
-        return tree_view(d, a.domain, a.group)
-    if a.cmd == "notes":
-        rows = dict(evidence=d["evidence"], research=d["research"])
-        return rows, [
-            *[k + "  " + v for k, v in KINDS.items()],
-            "",
-            d["research"].rstrip(),
-        ]
-    if a.cmd == "sources":
-        return source_view(d, a.query, a.excluded)
-    if a.cmd == "guides":
-        if not a.id:
-            return d["paths"], [g["id"] + "  " + g["title"] for g in d["paths"]]
-        g = {g["id"]: g for g in d["paths"]}[a.id]
-        return g, [g["title"]] + [cid + "  " + step for cid, step in g["steps"]]
+            ids = topic_hits(db, a.id, a.limit)
+        if a.cmd == "near":
+            import numpy as np
+
+            import semantic
+
+            row = db.execute(
+                "SELECT embedding FROM vectors WHERE id=?", (ids[0],)
+            ).fetchone()
+            if not row:
+                raise ValueError("Missing passage or semantic index")
+            ids = [
+                k
+                for k in semantic.Ranking(db).closest(
+                    np.frombuffer(row[0], dtype="<f4"), a.limit + 1
+                )
+                if k != ids[0]
+            ]
+    return [library.read(db, i) for i in ids[: a.limit]]
+
+
+def execute(a):
     if a.cmd == "examples":
         if not a.id:
-            return d["examples"], [
-                f"{k}  {lab['title']}\n  {examples.format_parameters(k)}"
-                for k, lab in d["examples"].items()
+            return examples.EXAMPLES, [
+                f"{k}  {v['title']}\n  {examples.format_parameters(k)}"
+                for k, v in examples.EXAMPLES.items()
             ]
         result = examples.run(a.id, a.inputs)
-        return result, [
-            examples.format_result(a.id, result),
-            f"\nEvidence    {COMMAND} show {a.id}",
-        ]
-    if a.cmd == "show":
-        return entry_view(d, a.id)
-    return lookup(a, d)
+        return result, [examples.format_result(a.id, result)]
+    if a.cmd == "guides":
+        rows = json.loads((ROOT / "paths.json").read_text())
+        if a.id:
+            rows = {a.id: rows[a.id]}
+        return rows, [k + "  " + ", ".join(ids) for k, ids in rows.items()]
+    if a.cmd == "fetch":
+        import ingest
+
+        errors = ingest.sync(a.refresh)
+        if errors:
+            raise ValueError("\n".join(errors))
+        return {"ready": True}, ["Research files ready. Run paragon build."]
+    if a.cmd == "build":
+        import corpus
+        import semantic
+
+        rows, mapping, _ = corpus.project(corpus.BUDGET)
+        library.build(rows, mapping, encoder=semantic)
+    with closing(library.connect()) as db:
+        if a.cmd in ("check", "build"):
+            info = library.verify(db)
+            if info["vectors"] != info["passages"]:
+                raise ValueError("Incomplete semantic index. Run paragon build.")
+            import semantic
+
+            if db.execute("SELECT * FROM encoder").fetchone() != (
+                semantic.REVISION,
+                semantic.DIM,
+            ):
+                raise ValueError("Wrong semantic index revision. Run paragon build.")
+            return info, [f"{k}  {v}" for k, v in info.items()]
+        if a.cmd == "index" and a.json:
+            return export(db, a.vectors), []
+        if a.cmd in ("tree", "index"):
+            if getattr(a, "vectors", False):
+                raise ValueError("Use --vectors with --json")
+            rows = topics(db)
+            if domain := getattr(a, "domain", None):
+                rows = {domain: rows[domain]}
+            return rows, [k + "\n  " + ", ".join(v) for k, v in rows.items()]
+        results = lookup(db, a)
+        return results, [
+            r["id"] + "  " + r["heading"] + "\n" + r["text"] + "\n" for r in results
+        ] or ["No matches."]
 
 
-def cli():
-    a = parse()
-    result, lines = execute(a, load())
-    if a.json:
-        print(
-            json.dumps(
-                result,
-                ensure_ascii=False,
-                indent=None if getattr(a, "vectors", False) else 2,
-            )
-        )
-    else:
-        print("\n".join(lines))
+def export(db, vectors):
+    from struct import iter_unpack
+
+    rows = []
+    for i, heading, text in db.execute(
+        "SELECT id,heading,text FROM passages ORDER BY id"
+    ):
+        item = dict(id=f"p{i}", heading=heading, text=text)
+        if vectors:
+            data = db.execute(
+                "SELECT embedding FROM vectors WHERE id=?", (i,)
+            ).fetchone()
+            if not data:
+                raise ValueError("Incomplete vector index")
+            item["embedding"] = [x for (x,) in iter_unpack("<f", data[0])]
+        rows.append(item)
+    return rows
 
 
 if __name__ == "__main__":
+    args = parse()
+    # The installed launcher's Python can differ from the local model environment.
+    env = ROOT / ".venv"
+    if (
+        args.cmd in ("ask", "build", "fetch", "near")
+        and (env / "bin/python").exists()
+        and Path(sys.prefix) != env
+    ):
+        os.execv(
+            env / "bin/python", ["python", "-B", str(ROOT / "paragon"), *sys.argv[1:]]
+        )
     try:
-        cli()
+        value, lines = execute(args)
+        print(json.dumps(value, ensure_ascii=False) if args.json else "\n".join(lines))
     except BrokenPipeError:
         sys.stdout.close()
-    except KeyError as e:
-        sys.exit(f"Unknown key {e}. See {COMMAND} tree or {COMMAND} find.")
-    except ImportError as e:
-        sys.exit(f"{e}. Install the packages in requirements.txt for ask and build.")
-    except (OSError, ValueError, sqlite3.Error) as e:
-        sys.exit(str(e))
+    except (ValueError, KeyError, ImportError, OSError, sqlite3.Error) as err:
+        sys.exit(str(err))
