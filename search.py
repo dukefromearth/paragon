@@ -17,7 +17,7 @@ def find(d, conn, query, semantic=None, domain=None, kind=None, facet=None):
         return []
     expr = " OR ".join('"' + w + '"' for w in tokens)
     rows = conn.execute(
-        "SELECT id, -bm25(terms,0,6,5,4,1,1.5) AS weight FROM terms WHERE terms MATCH ?",
+        "SELECT id, -bm25(terms,0,6,5,4,1,1.5,0.7) AS weight FROM terms WHERE terms MATCH ?",
         (expr,),
     )
     lexical = dict(rows)
@@ -25,12 +25,12 @@ def find(d, conn, query, semantic=None, domain=None, kind=None, facet=None):
     dense, best, lift = defaultdict(float), {}, defaultdict(float)
     domains = {}
     if semantic:
-        guides = {p["id"]: p for p in d["paths"]}
+        paths = {p["id"]: p for p in d["paths"]}
         for k, f, s in semantic.search(query):
             if f == "domain" and not facet:
                 domains[k] = s
             if f == "guide" and not facet:
-                for i, (cid, _) in enumerate(guides[k]["steps"]):
+                for i, (cid, _) in enumerate(paths[k]["steps"]):
                     lift[cid] = max(lift[cid], max(0, s - 0.35) * 0.32 / (i + 1))
             if f == "source" and not facet:
                 for cid in d["sources"][k]["cards"]:

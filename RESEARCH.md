@@ -6,7 +6,7 @@ Which rule, representation or player experience should change when a game behave
 
 ## Sources consulted
 
-The [source index](Paragon.html#sources) maps each finding to its original document and locator. Run `./paragon sources --json` for the machine-readable index. Research covered original papers, developer accounts, published rules, source code, reference implementations, textbooks and practitioner guidance. The following works anchor the synthesis.
+The local source index maps each finding to its original document and locator. Run `./paragon sources --json` for the machine-readable index. Research covered original papers, developer accounts, published rules, source code, reference implementations, textbooks and practitioner guidance. The following works anchor the synthesis.
 
 - [Hunicke, LeBlanc and Zubek, MDA](https://www.cs.northwestern.edu/~hunicke/MDA.pdf) and [Sicart, Defining Game Mechanics](https://gamestudies.org/0802/articles/sicart) for mechanics, behavior and experience.
 - [Nishikawa and Toda, strategy-solvable Sudoku](https://arxiv.org/pdf/2005.14098) and [Conceptis, picture logic](https://www.conceptispuzzles.com/index.aspx?uri=puzzle/pic-a-pix/techniques) for deduction.
@@ -38,7 +38,7 @@ Two further agents tried new tasks after those changes. One asked whether to kee
 
 The other asked how to spend a single change on 300 beatable maps that feel alike. The first match was `expressive-range`. The agent proposed looking for varied plans within the existing pool before changing generation rules. See [Togelius and Shaker, §2.3](https://www.pcgbook.com/chapter02.pdf#page=4) on representation. Five qualitative trials cannot estimate general accuracy. These were agent exercises, with no human playtest conducted.
 
-The interactive examples are original illustrations. The checks cover the browser tree, source links, mobile layout, numeric examples and retrieval. They do not establish that any design is enjoyable.
+The five executable examples are original illustrations. Their tests cover numeric outcomes and decision boundaries. They do not establish that any design is enjoyable.
 
 ## Open questions
 
@@ -48,7 +48,7 @@ The interactive examples are original illustrations. The checks cover the browse
 
 ## Assumptions
 
-This edition prioritizes English-language retrieval, useful mechanisms and testable decisions over exhaustive collection. Different sections of a shared publication may have separate locators. Notes preserve useful findings with provenance, not complete source archives. Search snippets, blocked texts and tangential leads do not qualify as evidence. The Evidence guide lists recorded exclusions. The collection is manually curated, so new releases require another source review.
+This edition prioritizes English-language retrieval, useful mechanisms and testable decisions over exhaustive collection. Different sections of a shared publication may have separate locators. Notes preserve useful findings with provenance, not complete source archives. Search snippets, blocked texts and tangential leads do not qualify as evidence. Run `paragon sources --excluded` to inspect recorded exclusions. The collection is manually curated, so new releases require another source review.
 
 ## Access and validation
 
@@ -56,4 +56,4 @@ Each retained entry links to its evidence, and the reverse index identifies ever
 
 Direct scripted requests were blocked, timed out or challenged on several publisher and federation sites, including Reynolds’ steering paper and the tournament journal page. Those texts were consulted through web research by the research team. See the freely accessible arXiv version in the tournament entry if the journal page is unavailable. Entry notes, locators and examples remain available offline. The tool does not claim every external page will stay available.
 
-Development checks covered all 191 entry views at a narrow mobile width, navigation, exact phrase ranking, source filtering, keyboard use, the five interactive examples and local semantic search. The included unit tests cover the portable data and retrieval contracts. They run without a browser or model download.
+Run `paragon check` to verify local encoder assets, every indexed record, citation links and passage coverage. Run `paragon index --json --vectors` for the full machine-readable collection, including the numeric vectors.

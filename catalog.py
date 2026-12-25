@@ -7,12 +7,20 @@ from pathlib import Path
 import re
 from urllib.parse import urlparse
 
+from examples import EXAMPLES
+
 ROOT = Path(__file__).resolve().parent
 DB = ROOT / "paragon.db"
 ORDER = (
     "systems experience strategy logic worlds engineering social competition".split()
 )
-KINDS = ("theory", "study", "spec", "implementation", "practice")
+KINDS = {
+    "theory": "A model, analysis or formal result under assumptions.",
+    "study": "Observations in a particular sample or benchmark.",
+    "spec": "Specification. A stated rule or documented behavior.",
+    "implementation": "A concrete algorithm or shipped decision.",
+    "practice": "A practitioner’s recommendation or interpretation.",
+}
 FIELDS = "id group title question claim kind move example check judge limit".split()
 
 
@@ -93,7 +101,18 @@ def load(root=ROOT):
                 cid in cards and isinstance(step, str) and step.strip(),
                 f"Bad step {cid}",
             )
-    return dict(tree=tree, cards=cards, sources=sources, paths=paths, excluded=excluded)
+    require(EXAMPLES.keys() <= cards.keys(), "Example without a linked entry")
+    research = (root / "RESEARCH.md").read_text(encoding="utf-8")
+    return dict(
+        tree=tree,
+        cards=cards,
+        sources=sources,
+        paths=paths,
+        excluded=excluded,
+        examples=EXAMPLES,
+        evidence=KINDS,
+        research=research,
+    )
 
 
 def unique(items):
@@ -139,6 +158,9 @@ def passages(data):
     for p in data["paths"]:
         yield p["id"], "guide", " ".join([p["title"]] + [s for _, s in p["steps"]])
 
+    for cid, lab in data["examples"].items():
+        yield cid, "example", lab["title"] + " " + lab["description"]
+
 
 def summary(d):
     return dict(
@@ -148,6 +170,7 @@ def summary(d):
         citations=len(d["sources"]),
         urls=len({r["url"] for r in d["sources"].values()}),
         guides=len(d["paths"]),
+        examples=len(d["examples"]),
         vectors=sum(1 for _ in passages(d)),
         exclusions=len(d["excluded"]),
         evidence=dict(Counter(c["kind"] for c in d["cards"].values())),

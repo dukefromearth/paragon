@@ -1,13 +1,13 @@
 ---
 name: paragon
-description: Research and reason about games. Use for game rules, mechanics, puzzles and deduction, balancing, player experience, playtests, procedural levels, agents, multiplayer and simulation. Retrieve evidence, explore design alternatives and test a concrete hypothesis.
+description: Research and reason about game rules, systems, logic puzzles, balancing, player experience, playtests, procedural levels, agents, multiplayer and simulation using an offline CLI.
 ---
 
-Start from a player’s decision or a symptom, before choosing a fix. Run commands from this directory.
+Start from a player’s decision or a symptom. Use `paragon` on PATH or `./paragon` from this directory.
 
-- Use `./paragon ask "question"` for semantic retrieval. Without the encoder, use `./paragon find "short phrase"`. If results drift, retry with a short symptom. For discovery use `./paragon tree` or `./paragon guides`, then pass a domain or guide ID to go deeper.
-- Open the most relevant `./paragon show ID`. Look for a competing explanation in the related entries or `./paragon near ID`. Check the boundary against the actual rules, version and players.
-- Prefer a small experiment that distinguishes the explanations. Show the consequence in a concrete play state. Pair an observable check with a question only a player or reasoned review can answer.
-- Cite the underlying author, link and section beside the supported finding. Mark your adaptation as a proposal. A similar passage is a lead. If evidence is missing or version-sensitive, verify at the source before making a claim.
+- Try `paragon ask "question"` or `paragon find "short symptom"`. Follow a domain with `paragon tree` or a decision path with `paragon guides`. Use `paragon index` to see the whole hierarchy.
+- Open `paragon show ID`. Test a competing explanation with the related entries or `paragon near ID`. Check the boundary against the actual rules, version and players.
+- Where available, vary one assumption with `paragon examples ID`. Pair an observable check with something only a player or reasoned review can answer.
+- Cite the underlying author, URL and section next to the finding. Mark adaptations as proposals. Use `paragon sources` and `paragon notes` to inspect provenance. State where local evidence runs out.
 
-For automation, append `--json`. For extending the collection see [the maintenance notes](README.md).
+Append `--json` for automation. Use `paragon index --json --vectors` for a complete export. See [maintenance notes](README.md) for extending the collection.

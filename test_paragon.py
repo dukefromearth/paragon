@@ -29,21 +29,6 @@ class AtlasTests(unittest.TestCase):
             rows = self.db.execute(f"select id, {field} from {table}")
             self.assertEqual({k: json.loads(v) for k, v in rows}, self.data[table])
 
-    def test_html(self):
-        html = (catalog.ROOT / "Paragon.html").read_text(encoding="utf-8")
-        payload = json.loads(
-            html.split('<script id="dataset" type="application/json">')[1].split(
-                "</script>"
-            )[0]
-        )
-        matrix = payload.pop("vectors")
-        self.assertEqual(payload, self.data)
-        self.assertEqual(set(matrix), set(self.data["cards"]))
-        for v in matrix.values():
-            self.assertEqual(len(v), vectors.DIM)
-            self.assertTrue(any(v))
-        self.assertNotIn("/*JS*/", html)
-
     def test_tree_reaches_every_entry_once(self):
         ids = [
             cid
@@ -128,6 +113,7 @@ class AtlasTests(unittest.TestCase):
             dst = Path(temp)
             shutil.copytree(catalog.ROOT / "data", dst / "data")
             shutil.copy(catalog.ROOT / "paths.json", dst)
+            shutil.copy(catalog.ROOT / "RESEARCH.md", dst)
             path = dst / "data/systems.json"
             original = path.read_text(encoding="utf-8")
             for key, bad in [
