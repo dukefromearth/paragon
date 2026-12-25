@@ -3,7 +3,7 @@ name: paragon
 description: Use the Paragon CLI to look up game design, game systems, mechanics, player experience and logic puzzles.
 ---
 
-Always start in this order.
+Run steps 1 and 2 in order once per session. Skip each step you’ve already completed.
 
 1. Run `paragon -h` for help.
 2. Run `paragon index` to see all topics and entry IDs.
