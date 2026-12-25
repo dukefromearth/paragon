@@ -65,7 +65,7 @@ Every command supports `--json`. Save a complete research export with `paragon i
 
 ## What stays local
 
-- The curated collection contains 191 entries, 198 reference records and 238 citation links across 8 domains. All findings, examples, evaluations, caveats, source locators and [research notes](RESEARCH.md) are included. URLs identify original works. No command opens or fetches them. Full third-party publications are outside this curated collection.
+- The curated collection contains 191 entries, 198 reference records and 238 citation links across 8 domains. In JSON summaries, `citations` counts reference records and `citation_links` counts entry-to-source links. All findings, examples, evaluations, caveats, source locators and [research notes](RESEARCH.md) are included. URLs identify original works. No command opens or fetches them. Full third-party publications are outside this curated collection.
 - `paragon.db` contains `cards`, `sources`, `citations`, `terms` (FTS5), `metadata` and `vectors(owner, facet, passage, embedding)`. The 984 normalized vectors cover four passages per entry, the 198 source descriptions, eight domain overviews, nine guides and five executable examples. Exclusions stay outside ranking.
 - Search combines BM25, exact phrases and vector similarity. `near` compares the average of an entry’s stored vectors. Embeddings are little-endian float32. The bundled [MiniLM encoder](encoder/NOTICE.md) uses a 256 word-piece limit and is English oriented. Its [Apache license](encoder/LICENSE.txt) and file checksums are included.
 - Reads need no account, network service, external data directory or shared model cache. Queries are not logged by Paragon. Your terminal may keep shell history.

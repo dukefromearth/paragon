@@ -168,6 +168,7 @@ def summary(d):
         groups=sum(len(v["groups"]) for v in d["tree"].values()),
         entries=len(d["cards"]),
         citations=len(d["sources"]),
+        citation_links=sum(len(c["refs"]) for c in d["cards"].values()),
         urls=len({r["url"] for r in d["sources"].values()}),
         guides=len(d["paths"]),
         examples=len(d["examples"]),

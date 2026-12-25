@@ -27,6 +27,11 @@ class OfflineCLI(unittest.TestCase):
         export = self.run_cli("index", "--vectors")
         for key, value in d.items():
             self.assertEqual(export[key], value, key)
+        self.assertEqual(export["summary"]["citations"], len(d["sources"]))
+        self.assertEqual(
+            export["summary"]["citation_links"],
+            sum(len(c["refs"]) for c in d["cards"].values()),
+        )
         self.assertEqual(len(export["evidence"]), 5)
         self.assertTrue(export["research"])
         self.assertEqual(len(export["examples"]), 5)

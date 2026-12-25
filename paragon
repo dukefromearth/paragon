@@ -202,7 +202,8 @@ def execute(a, d):
         else:
             vectors.verify(d)
         info = summary(d)
-        return info, [f"{k}  {v}" for k, v in info.items()]
+        labels = {"citations": "references", "citation_links": "citation links"}
+        return info, [f"{labels.get(k, k)}  {v}" for k, v in info.items()]
     if a.cmd == "index":
         require(a.json or not a.vectors, "Use --vectors with --json")
         return vectors.export(d, a.vectors) if a.json else None, index_lines(d)
